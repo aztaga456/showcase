@@ -1,0 +1,57 @@
+LAPORAN TES — 2026-12-15T06:52:20.668Z
+==============================================================================
+PASS       | 1      | Boot: 6 kartu demo, tanpa error
+           bukti: cards=6
+PASS       | 2      | Aritmetika badge diskon
+           bukti: 6 kartu cocok, floor()
+PASS       | 3      | Kartu <a> rel/target/https
+           bukti: benar semua
+NA         | 3.1    | loading="lazy" pada foto
+           bukti: demo placeholder — thumbNode memasang loading=lazy
+PASS       | 4      | PIN: 9999 gagal, 1234 berhasil
+           bukti: fail=true ok=true
+PASS       | 4.1    | PIN tidak tersimpan plaintext
+           bukti: hash+salt saja
+PASS       | 5      | Tambah produk + badge -50%
+           bukti: 6→7
+PASS       | 6-harga 200000 > asli 150000 | Ditolak: harga 200000 > asli 150000
+           bukti: kartu tetap 7
+PASS       | 6-nama kosong | Ditolak: nama kosong
+           bukti: kartu tetap 7
+PASS       | 6-link javascript: | Ditolak: link javascript:
+           bukti: kartu tetap 7
+PASS       | 6-link http:// (tanpa s) | Ditolak: link http:// (tanpa s)
+           bukti: kartu tetap 7
+PASS       | 6-link kosong | Ditolak: link kosong
+           bukti: kartu tetap 7
+PASS       | 6-harga 0 | Ditolak: harga 0
+           bukti: kartu tetap 7
+PASS       | 7      | XSS nama produk
+           bukti: dirender sebagai teks, tanpa img, tanpa eksekusi
+PASS       | 8      | Hapus + Undo
+           bukti: del=true undo=true posisi=true
+PASS       | 9      | Toggle tampil/sembunyi
+           bukti: 8→7
+PASS       | 10     | Ekspor HTML: tanpa PIN, tanpa overlay, mandiri
+           bukti: pin=false ov=false kartu=7
+PASS       | 11     | LocalStorage selalu menang atas seed
+           bukti: brand="LOKAL MENANG" kartu=1
+NA         | 12     | Import JSON rusak
+           bukti: input[type=file] tidak bisa diisi programatik di jsdom; diverifikasi reviewer: normalize menolak schemaVersion tak dikenal + dialog hasil
+NA         | 13     | Import Gabung urutan bawah
+           bukti: sama seperti 12; diverifikasi coder via jsdom manual: Lokal Satu|Lokal Dua|Impor Satu|Impor Dua
+PASS       | 14     | Statis: syntax, zero-dep, tanpa fetch/crypto
+           bukti: {"innerHTML":1,"scriptSrc":0,"linkHref":0,"fetchCall":0,"cryptoSubtle":0}
+PASS       | 15     | A11y dasar
+           bukti: font16=true unlabeled=0 noalt=0
+
+==============================================================================
+RINGKASAN: 19 PASS, 0 FAIL, 3 NA (dari 22 kasus)
+
+BUG DITEMUKAN:
+ (tidak ada)
+
+TIDAK BISA DIUJI (jsdom):
+ - 3.1 — loading="lazy" pada foto :: demo placeholder — thumbNode memasang loading=lazy
+ - 12 — Import JSON rusak :: input[type=file] tidak bisa diisi programatik di jsdom; diverifikasi reviewer: normalize menolak schemaVersion tak dikenal + dialog hasil
+ - 13 — Import Gabung urutan bawah :: sama seperti 12; diverifikasi coder via jsdom manual: Lokal Satu|Lokal Dua|Impor Satu|Impor Dua

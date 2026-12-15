@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mini showcase produk affiliate TikTok: harga diskon, badge potongan, link langsung ke TikTok Shop.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0A0A0F">
+<title>Showcase Affiliate</title>
+<style>
+/* 1. TOKENS */
+:root{
+  --max:480px;
+  --bg:#0A0A0F;
+  --bg2:#101018;
+  --card:#15151F;
+  --card2:#1E1E2A;
+  --text:#F4F4F7;
+  --muted:#9393A8;
+  --line:rgba(255,255,255,.085);
+  --accent:#FE2C55;
+  --accent2:#25F4EE;
+  --grad:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+  --r:14px;
+  --tap:44px;
+  --shadow:0 10px 28px rgba(0,0,0,.42);
+}
+html[data-theme="light"]{
+  --bg:#F5F5F9;
+  --bg2:#EDEDF4;
+  --card:#FFFFFF;
+  --card2:#F1F1F7;
+  --text:#14141F;
+  --muted:#6C6C80;
+  --line:rgba(15,15,30,.11);
+  --shadow:0 10px 26px rgba(20,20,40,.10);
+}
+
+/* 2. BASE */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(620px 340px at 88% -8%,rgba(254,44,85,.22),transparent 70%),
+    radial-gradient(520px 300px at -6% 2%,rgba(37,244,238,.13),transparent 70%),
+    var(--bg);
+  background-repeat:no-repeat;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+body.noScroll{overflow:hidden}
+h1,h2,h3,h4,p{margin:0}
+img{max-width:100%}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ic{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.ic svg{width:18px;height:18px;display:block}
+
+/* 3. PUBLIC VIEW */
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:18px 14px 0}
+
+/* --- header --- */
+.hdr{display:flex;align-items:center;gap:14px}
+.avawrap{
+  width:82px;height:82px;flex:0 0 auto;border-radius:50%;
+  background:var(--grad);padding:3px;display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(254,44,85,.20);
+}
+.ava{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  display:grid;place-items:center;background:var(--card2);
+  font-weight:800;font-size:25px;letter-spacing:.5px;color:#fff;
+}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ava.ph{position:static;inset:auto;font-size:25px;letter-spacing:.5px}
+.hinfo{min-width:0}
+.h1{
+  font-size:20px;font-weight:800;letter-spacing:-.2px;line-height:1.2;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.tag{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+.tag:empty{display:none}
+
+/* --- deal strip --- */
+.strip{
+  margin-top:14px;display:flex;align-items:center;gap:8px;
+  padding:10px 12px;border-radius:11px;
+  background:linear-gradient(90deg,rgba(254,44,85,.18),rgba(37,244,238,.10));
+  border:1px solid var(--line);
+  font-size:12px;font-weight:700;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.strip .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 4px rgba(254,44,85,.18);flex:0 0 auto;
+  animation:pulse 2s ease-in-out infinite;
+}
+
+/* --- search --- */
+.srch{position:sticky;top:0;z-index:6;padding:10px 0 8px;margin-top:4px;background:linear-gradient(var(--bg) 72%,rgba(0,0,0,0))}
+.srchbox{
+  display:flex;align-items:center;gap:9px;height:var(--tap);
+  padding:0 12px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);
+}
+.srchbox .ic{color:var(--muted);flex:0 0 auto}
+.srchbox input{
+  flex:1;min-width:0;height:100%;border:0;background:none;outline:none;
+  color:var(--text);font-size:16px;font-family:inherit;
+}
+.srchbox input::placeholder{color:var(--muted)}
+.srchclear{
+  width:30px;height:30px;flex:0 0 auto;border:0;border-radius:50%;
+  background:var(--card2);color:var(--muted);display:none;place-items:center;cursor:pointer;
+}
+.srchclear.on{display:grid}
+
+/* --- grid & card --- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.card{
+  position:relative;display:block;overflow:hidden;text-decoration:none;color:inherit;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+  animation:up .34s ease both;
+}
+.card:active{transform:scale(.98)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover){
+  .card:hover{transform:translateY(-2px);border-color:rgba(254,44,85,.45);box-shadow:var(--shadow)}
+}
+.thumb{position:relative;aspect-ratio:1/1;background:var(--card2);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{
+  position:absolute;inset:0;display:grid;place-items:center;
+  color:rgba(255,255,255,.94);font-weight:800;letter-spacing:1px;
+  font-size:clamp(26px,9vw,42px);text-shadow:0 2px 12px rgba(0,0,0,.28);
+}
+.ph.g1{background:linear-gradient(135deg,#FE2C55,#FF8A5B)}
+.ph.g2{background:linear-gradient(135deg,#25F4EE,#3B82F6)}
+.ph.g3{background:linear-gradient(135deg,#8B5CF6,#EC4899)}
+.ph.g4{background:linear-gradient(135deg,#F59E0B,#EF4444)}
+.ph.g5{background:linear-gradient(135deg,#10B981,#14B8A6)}
+.ph.g6{background:linear-gradient(135deg,#6366F1,#22D3EE)}
+.dsc{
+  position:absolute;left:8px;top:8px;z-index:2;
+  background:var(--grad);color:#fff;font-size:11px;font-weight:800;
+  letter-spacing:.2px;padding:3px 7px;border-radius:7px;
+  box-shadow:0 4px 12px rgba(0,0,0,.30);
+}
+.tb{
+  position:absolute;right:8px;top:8px;z-index:2;max-width:calc(100% - 72px);
+  background:rgba(0,0,0,.62);color:#fff;font-size:10px;font-weight:800;
+  letter-spacing:.4px;text-transform:uppercase;padding:3px 6px;border-radius:6px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.cbody{padding:9px 10px 11px}
+.pname{
+  font-size:13px;font-weight:600;line-height:1.32;min-height:calc(2 * 1.32em);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.prices{display:flex;align-items:baseline;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pnow{font-size:15px;font-weight:800;color:var(--accent);letter-spacing:-.2px}
+.pold{font-size:11px;color:var(--muted);text-decoration:line-through}
+.pnote{
+  margin-top:4px;font-size:11px;color:var(--muted);line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* --- empty / footer --- */
+.empty{
+  margin-top:16px;padding:46px 18px;text-align:center;
+  border:1px dashed var(--line);border-radius:var(--r);color:var(--muted);
+}
+.empty .big{font-size:26px;margin-bottom:8px}
+.empty p{font-size:13.5px;line-height:1.6}
+.empty .sm{font-size:11.5px;margin-top:6px;opacity:.85}
+.foot{margin:26px 0 34px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.6}
+.foot .fbrand{font-weight:700;color:var(--text);font-size:12px}
+.adminBtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:var(--tap);margin-top:12px;padding:0 18px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--text);
+  font-size:13px;font-weight:700;cursor:pointer;
+}
+.adminBtn:active{transform:scale(.98)}
+
+/* 4. SHARED CONTROLS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:var(--tap);padding:0 16px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);color:var(--text);
+  font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;
+  transition:transform .12s ease,opacity .12s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--grad);border:0;color:#fff;box-shadow:0 8px 20px rgba(254,44,85,.26)}
+.btn.ghost{background:transparent}
+.btn.danger{background:rgba(254,44,85,.12);border-color:rgba(254,44,85,.45);color:#FF8FA3}
+.btn.sm{min-height:38px;font-size:12.5px;padding:0 12px;border-radius:10px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.iconBtn{
+  width:var(--tap);height:var(--tap);flex:0 0 auto;display:grid;place-items:center;
+  border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--text);cursor:pointer;
+}
+.iconBtn.sm{width:38px;height:38px;border-radius:10px}
+.mini{
+  width:var(--tap);height:var(--tap);flex:0 0 auto;display:grid;place-items:center;
+  border-radius:11px;background:var(--card2);border:1px solid var(--line);
+  color:var(--text);cursor:pointer;padding:0;
+}
+.mini[disabled]{opacity:.35;cursor:not-allowed}
+.mini.on{color:var(--accent2);border-color:rgba(37,244,238,.45)}
+.mini.del{color:#FF8FA3;border-color:rgba(254,44,85,.35)}
+
+/* 5. ADMIN */
+.admin{
+  position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;
+  background:var(--bg);overflow:hidden;
+}
+.adminInner{width:100%;max-width:var(--max);height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+.ahead{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  background:var(--bg2);border-bottom:1px solid var(--line);
+}
+.ahead .h{flex:1;min-width:0}
+.ahead h2{font-size:15px;font-weight:800;letter-spacing:-.1px}
+.ahead .sub{font-size:11px;color:var(--muted);margin-top:1px}
+.tabs{display:flex;gap:6px;padding:9px 14px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.tab{
+  flex:1;min-height:38px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.tab[aria-selected="true"]{background:var(--card);color:var(--text);border-color:var(--line)}
+.abody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 44px;-webkit-overflow-scrolling:touch}
+.band{
+  font-size:11.5px;line-height:1.5;color:var(--muted);background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:12px;
+}
+.band b{color:var(--text);font-weight:700}
+.sect{
+  font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--muted);margin:18px 0 9px;
+}
+.sect:first-child{margin-top:0}
+.row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px;margin-bottom:9px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);
+}
+.row.hiddenP{opacity:.55}
+.row .th{position:relative;width:48px;height:48px;flex:0 0 auto;border-radius:9px;overflow:hidden;background:var(--card2)}
+.row .th img{width:100%;height:100%;object-fit:cover;display:block}
+.row .th .ph{font-size:16px;letter-spacing:0}
+.row .meta{flex:1;min-width:0}
+.row .rn{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .rp{font-size:11.5px;color:var(--muted);margin-top:2px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.row .rp b{color:var(--accent);font-weight:700}
+.row .acts{display:flex;gap:6px;width:100%;justify-content:flex-end;align-items:center}
+.row .orderTag{font-size:10px;font-weight:800;color:var(--muted);margin-right:auto;letter-spacing:.4px}
+
+/* --- fields --- */
+.field{margin-bottom:13px}
+.lbl{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+.lbl .req{color:var(--accent)}
+.hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+.inp{
+  width:100%;min-height:var(--tap);padding:10px 12px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);color:var(--text);
+  font-size:16px;font-family:inherit;line-height:1.35;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(254,44,85,.16)}
+.inp.bad{border-color:#FF7A93}
+textarea.inp{min-height:74px;resize:vertical}
+select.inp{background-image:none}
+.err{font-size:11.5px;color:#FF7A93;margin-top:5px;line-height:1.35}
+.err:empty{display:none}
+.warn{
+  font-size:11.5px;line-height:1.4;color:#FFD166;background:rgba(255,209,102,.10);
+  border:1px solid rgba(255,209,102,.34);border-radius:9px;padding:8px 10px;margin-top:7px;
+}
+.warn:empty{display:none}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--tap)}
+.switch .st{font-size:12.5px;font-weight:700}
+.switch .ss{font-size:11px;color:var(--muted);margin-top:1px}
+.sw{
+  width:48px;height:28px;flex:0 0 auto;border-radius:999px;position:relative;
+  background:var(--card2);border:1px solid var(--line);cursor:pointer;padding:0;
+  transition:background .16s ease,border-color .16s ease;
+}
+.sw::after{
+  content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .16s ease;
+}
+.sw[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+
+/* --- photo picker --- */
+.photobox{
+  position:relative;width:100%;aspect-ratio:1/1;max-height:220px;border-radius:12px;
+  overflow:hidden;background:var(--card2);border:1px solid var(--line);
+}
+.photobox img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-tabs{display:flex;gap:6px;margin-bottom:9px}
+.ph-tab{
+  flex:1;min-height:38px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;
+}
+.ph-tab[aria-selected="true"]{background:var(--grad);border:0;color:#fff}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:9px}
+.swatch{
+  aspect-ratio:1/1;border-radius:9px;border:2px solid transparent;cursor:pointer;padding:0;
+  position:relative;
+}
+.swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
+.fileBtn{position:relative;overflow:hidden;display:block}
+.fileBtn input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.accwrap{display:flex;gap:8px;align-items:center}
+.accwrap input[type=color]{
+  width:var(--tap);height:var(--tap);flex:0 0 auto;padding:3px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;
+}
+.accwrap .inp{flex:1;min-width:0}
+
+/* 6. OVERLAYS / MODALS / TOAST */
+.ov{
+  position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,4,9,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  animation:fade .16s ease;padding:0;
+}
+.ov.center{align-items:center;padding:16px}
+.sheet{
+  width:100%;max-width:var(--max);max-height:92vh;max-height:92dvh;
+  display:flex;flex-direction:column;
+  background:var(--bg2);border:1px solid var(--line);border-radius:18px 18px 0 0;
+  animation:slideup .22s cubic-bezier(.2,.8,.3,1);
+  overflow:hidden;
+}
+.ov.center .sheet{border-radius:16px;max-height:86vh;max-height:86dvh}
+.shead{padding:14px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}
+.shead h3{font-size:14.5px;font-weight:800;flex:1;min-width:0;line-height:1.3}
+.sbody{flex:1;min-height:0;overflow-y:auto;padding:14px 15px;overscroll-behavior:contain}
+.sfoot{padding:11px 15px;border-top:1px solid var(--line);display:flex;gap:9px;background:var(--bg2)}
+.sfoot .btn{flex:1}
+.dlg{width:100%;max-width:340px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;animation:pop .18s ease}
+.dlg h3{font-size:16px;font-weight:800;line-height:1.3}
+.dlg p{font-size:13px;color:var(--muted);line-height:1.55;margin-top:7px}
+.dlg .acts{display:flex;gap:9px;margin-top:16px}
+.dlg .acts .btn{flex:1}
+
+/* pin */
+.pin{width:100%;max-width:340px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;animation:pop .18s ease}
+.pin h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.pin .psub{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.pinInput{
+  width:100%;height:58px;margin-top:15px;border-radius:13px;border:1px solid var(--line);
+  background:var(--card);color:var(--text);outline:none;
+  font-size:26px;font-weight:800;letter-spacing:.55em;text-align:center;
+  padding-left:.55em;font-family:inherit;
+}
+.pinInput:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(254,44,85,.16)}
+.pinmsg{font-size:12px;color:#FF8FA3;margin-top:9px;min-height:17px;line-height:1.4}
+.shake{animation:shake .4s cubic-bezier(.36,.07,.19,.97)}
+.pin .acts{display:flex;gap:9px;margin-top:13px}
+.pin .acts .btn{flex:1}
+
+/* toast */
+#toastHost{
+  position:fixed;left:0;right:0;bottom:16px;z-index:90;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:0 12px;pointer-events:none;
+}
+.toast{
+  pointer-events:auto;width:100%;max-width:var(--max);
+  display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;
+  background:#1F1F2C;border:1px solid var(--line);border-radius:12px;
+  color:#F4F4F7;font-size:12.5px;line-height:1.35;
+  box-shadow:0 14px 34px rgba(0,0,0,.55);animation:toastin .2s ease;
+}
+html[data-theme="light"] .toast{background:#1B1B26}
+.toast .tmsg{flex:1;min-width:0}
+.toast button{
+  min-height:var(--tap);padding:0 13px;border-radius:10px;
+  background:transparent;border:1px solid var(--line);
+  color:#25F4EE;font-size:12.5px;font-weight:800;cursor:pointer;flex:0 0 auto;
+}
+.toast button.accent{color:#FF8FA3;border-color:rgba(254,44,85,.45)}
+
+/* misc */
+.checklist{list-style:none;padding:0;margin:8px 0 0;font-size:12px;color:var(--muted)}
+.checklist li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.checklist li:last-child{border-bottom:0}
+.checklist b{color:var(--text);font-weight:700;text-align:right;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.radioRow{display:flex;gap:9px;margin-top:4px}
+.radioCard{
+  flex:1;display:flex;align-items:center;gap:8px;padding:11px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;
+  cursor:pointer;min-height:var(--tap);
+}
+.radioCard input{accent-color:var(--accent);width:17px;height:17px;margin:0}
+.radioCard:has(input:checked){border-color:var(--accent);background:rgba(254,44,85,.08)}
+.kv{font-size:11.5px;color:var(--muted);line-height:1.55}
+
+/* 7. ANIMATION */
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideup{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+@keyframes toastin{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)}
+  40%,60%{transform:translateX(7px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PUBLIC VIEW ============ -->
+<div class="wrap" id="pubWrap">
+  <header class="hdr" id="pubHeader"></header>
+  <div id="searchWrap"></div>
+  <main id="pubMain"></main>
+  <footer class="foot" id="pubFooter"></footer>
+</div>
+
+<!-- ============ HOSTS (diisi oleh JS) ============ -->
+<div id="adminHost"></div>
+<div id="toastHost" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ============ SEED DATA (dipakai saat boot & saat ekspor HTML publik) ============ -->
+<script id="mslb-seed" type="application/json">{"schemaVersion":1,"updatedAt":"2026-01-01T00:00:00.000Z","settings":{"brandName":"Rara Picks","tagline":"Barang viral, harga ramah dompet ✨","avatar":{"type":"placeholder","value":"g3"},"theme":"auto","accentColor":"#FE2C55","currency":"IDR","showPrices":true,"footerText":"Affiliate TikTok · harga bisa berubah kapan saja","pin":{"algo":"djb2s1","salt":"mslbdemo","hash":"4453ec28"}},"products":[{"id":"p_demo01","name":"Kaos Oversize Katun Combed 24s Unisex","photo":{"type":"placeholder","value":"g1"},"price":79000,"priceOriginal":149000,"link":"https://vt.tiktok.com/demo01","badge":"TERLARIS","note":"Gratis ongkir min. belanja 100rb","visible":true,"order":10,"createdAt":"2026-01-01T00:00:00.000Z","updatedAt":"2026-01-01T00:00:00.000Z"},{"id":"p_demo02","name":"Sneakers Putih Unisex Anti Slip","photo":{"type":"placeholder","value":"g2"},"price":189000,"priceOriginal":349000,"link":"https://vt.tiktok.com/demo02","badge":"BEST SELLER","note":"Size 36-44 lengkap","visible":true,"order":20,"createdAt":"2026-01-01T00:00:00.000Z","updatedAt":"2026-01-01T00:00:00.000Z"},{"id":"p_demo03","name":"Serum Niacinamide 10% 30ml BPOM","photo":{"type":"placeholder","value":"g3"},"price":89000,"priceOriginal":159000,"link":"https://vt.tiktok.com/demo03","badge":"BPOM","note":"Bantu samarkan bekas jerawat","visible":true,"order":30,"createdAt":"2026-01-01T00:00:00.000Z","updatedAt":"2026-01-01T00:00:00.000Z"},{"id":"p_demo04","name":"Tas Selempang Kanvas Waterproof","photo":{"type":"placeholder","value":"g4"},"price":119000,"priceOriginal":219000,"link":"https://vt.tiktok.com/demo04","badge":"PROMO","note":"Muat HP, dompet, powerbank","visible":true,"order":40,"createdAt":"2026-01-01T00:00:00.000Z","updatedAt":"2026-01-01T00:00:00.000Z"},{"id":"p_demo05","name":"Tumbler Stainless 1 Liter Anti Bocor","photo":{"type":"placeholder","value":"g5"},"price":65000,"priceOriginal":129000,"link":"https://vt.tiktok.com/demo05","badge":"COD","note":"Tahan panas 12 jam","visible":true,"order":50,"createdAt":"2026-01-01T00:00:00.000Z","updatedAt":"2026-01-01T00:00:00.000Z"},{"id":"p_demo06","name":"TWS Bluetooth 5.3 Bass Boost","photo":{"type":"placeholder","value":"g6"},"price":249000,"priceOriginal":399000,"link":"https://vt.tiktok.com/demo06","badge":"BARU","note":"Baterai 30 jam + case","visible":true,"order":60,"createdAt":"2026-01-01T00:00:00.000Z","updatedAt":"2026-01-01T00:00:00.000Z"}]}</script>
+
+<script>
+/* MINI SHOWCASE — single file, zero dependency, offline.
+ IIFE klasik (jalan dari file://). Tanpa fetch/crypto, data user via textContent. */
+(function () {
+'use strict';
+
+/* KONSTANTA */
+var KEY = 'mslb:v1:data';
+var AKEY = 'mslb:v1:attempt';
+var MAX_FAILS = 5;
+var LOCK_MS = 30000;
+var GRADS = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
+var GRADIENT_CSS = {
+  g1: 'linear-gradient(135deg,#FE2C55,#FF8A5B)',
+  g2: 'linear-gradient(135deg,#25F4EE,#3B82F6)',
+  g3: 'linear-gradient(135deg,#8B5CF6,#EC4899)',
+  g4: 'linear-gradient(135deg,#F59E0B,#EF4444)',
+  g5: 'linear-gradient(135deg,#10B981,#14B8A6)',
+  g6: 'linear-gradient(135deg,#6366F1,#22D3EE)'
+};
+var MAX_UPLOAD = 900;
+var MAX_BYTES = 200 * 1024;
+
+/* Ikon inline: markup statis milik sendiri (bukan data user) */
+var SVG_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+function svgIC(b) { return SVG_A + b + '</svg>'; }
+var ICONS = {
+  close: svgIC('<path d="M6 6l12 12M18 6L6 18"/>'),
+  plus: svgIC('<path d="M12 5v14M5 12h14"/>'),
+  search: svgIC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>'),
+  up: svgIC('<path d="M12 19V5M5 12l7-7 7 7"/>'),
+  down: svgIC('<path d="M12 5v14M19 12l-7 7-7-7"/>'),
+  eye: svgIC('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/>'),
+  eyeOff: svgIC('<path d="M3 3l18 18"/><path d="M10.6 6.3A10 10 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a18 18 0 0 1-2.6 3.4M6.4 7.9A17 17 0 0 0 2 12s3.6 6.5 10 6.5c1.2 0 2.3-.2 3.3-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'),
+  pen: svgIC('<path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="M13.5 6.5l4 4"/>'),
+  trash: svgIC('<path d="M3 6h18M9 6V3.5h6V6M6 6l1 15h10l1-15"/><path d="M10 10.5v6M14 10.5v6"/>'),
+  down2: svgIC('<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'),
+  upload: svgIC('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'),
+  lock: svgIC('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'),
+  alert: svgIC('<path d="M12 3L2.5 20h19Z"/><path d="M12 9v5"/><circle cx="12" cy="17.2" r="1" fill="currentColor"/>'),
+  check: svgIC('<path d="M4 12.5l5 5L20 6.5"/>')
+};
+
+/* STATE RUNTIME */
+var state = null;
+var query = '';
+var adminOpen = false;
+var adminTab = 'produk';
+var layerStack = [];      /* tumpukan modal supaya ESC menutup yang teratas */
+
+/* UTIL DOM & FORMAT */
+function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+function $(id) { return document.getElementById(id); }
+
+/**
+ * el(tag, attrs, kids)
+ * - 'text'   -> textContent  (SELALU dipakai untuk data user)
+ * - 'class'  -> className
+ * - 'onXxx'  -> addEventListener
+ * - 'style'  -> objek style
+ * - lainnya  -> setAttribute (hanya key statis dari kode kita)
+ */
+function el(tag, attrs, kids) {
+if (typeof attrs === 'string') attrs = { 'class': attrs };
+  var node = document.createElement(tag);
+  var k, v;
+  if (attrs) {
+    for (k in attrs) {
+      if (!hasOwn(attrs, k)) continue;
+      v = attrs[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k === 'text') {
+        node.textContent = String(v);
+      } else if (k === 'class') {
+        node.className = String(v);
+      } else if (k === 'dataset') {
+        for (var d in v) { if (hasOwn(v, d)) node.setAttribute('data-' + d, String(v[d])); }
+      } else if (k === 'style' && typeof v === 'object') {
+        for (var s in v) { if (hasOwn(v, s)) { try { node.style[s] = v[s]; } catch (e) {} } }
+      } else if (k.length > 2 && k.slice(0, 2) === 'on' && typeof v === 'function') {
+        node.addEventListener(k.slice(2).toLowerCase(), v);
+      } else {
+        node.setAttribute(k, v === true ? '' : String(v));
+      }
+    }
+  }
+  addKids(node, kids);
+  return node;
+}
+
+function addKids(node, kids) {
+  if (kids === null || kids === undefined) return;
+  if (Object.prototype.toString.call(kids) === '[object Array]') {
+    for (var i = 0; i < kids.length; i++) addKids(node, kids[i]);
+    return;
+  }
+  if (kids && kids.nodeType) { node.appendChild(kids); return; }
+  node.appendChild(document.createTextNode(String(kids)));
+}
+
+/* ikon: markup statis dari ICONS (bukan data user) */
+function icon(name) {
+  var span = document.createElement('span');
+  span.className = 'ic';
+  span.innerHTML = ICONS[name] || '';
+  return span;
+}
+
+var NF = null;
+try { NF = new Intl.NumberFormat('id-ID'); } catch (e) { NF = null; }
+
+function fmtNum(n) {
+  n = Math.round(Number(n) || 0);
+  if (NF) { try { return NF.format(n); } catch (e) {} }
+  var s = String(n), out = '', c = 0;
+  for (var i = s.length - 1; i >= 0; i--) {
+    out = s.charAt(i) + out; c++;
+    if (c % 3 === 0 && i > 0) out = '.' + out;
+  }
+  return out;
+}
+function fmtPrice(n) { return 'Rp' + fmtNum(n); }
+
+function clip(s, max) {
+  s = String(s === null || s === undefined ? '' : s).trim();
+  /* potong per code point, bukan per unit UTF-16 (emoji tidak terbelah) */
+  var cps = Array.from(s);
+  return cps.length > max ? cps.slice(0, max).join('') : s;
+}
+function nowISO() { return new Date().toISOString(); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function uid() { return 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+function toInt(v) {
+  if (v === null || v === undefined || v === '') return null;
+  var n = Number(v);
+  if (!isFinite(n) || Math.floor(n) !== n) return null;
+  return n;
+}
+
+/* hash PIN sederhana: djb2 xor, 8 hex char */
+function djb2s1(str) {
+  var h = 5381, i;
+  for (i = 0; i < str.length; i++) {
+    h = ((h << 5) + h) ^ str.charCodeAt(i);
+    h = h >>> 0;
+  }
+  return ('00000000' + h.toString(16)).slice(-8);
+}
+
+/* URL: hanya https yang boleh masuk href/src */
+function safeHttps(u) {
+  var s = String(u === null || u === undefined ? '' : u).trim();
+  if (!/^https:\/\/[^\s]+$/i.test(s)) return '';
+  try {
+    var p = new URL(s);
+    if (p.protocol !== 'https:') return '';
+  } catch (e) { return ''; }
+  return s;
+}
+
+/* data URL hanya boleh gambar, dan hanya saat allowData */
+function safeImgSrc(v, allowData) {
+  var s = String(v === null || v === undefined ? '' : v).trim();
+  if (!s) return '';
+  if (allowData && s.slice(0, 11) === 'data:image/') return s.length < 4000000 ? s : '';
+  return safeHttps(s);
+}
+
+function initials(name) {
+  var parts = String(name || '').trim().split(/\s+/);
+  var out = '';
+  for (var i = 0; i < parts.length && Array.from(out).length < 2; i++) {
+    var cps = Array.from(parts[i] || '');
+    if (cps.length) out += cps[0];   /* code point pertama, aman untuk emoji */
+  }
+  return (out || '★').toUpperCase();
+}
+
+function gradFromSeed(seed) {
+  var s = String(seed || ''), h = 0, i;
+  for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return GRADS[h % GRADS.length];
+}
+function pickGrad(value, seed) {
+  var v = String(value || '');
+  return GRADS.indexOf(v) >= 0 ? v : gradFromSeed(seed);
+}
+
+/* warna */
+function normHex(v) {
+  var s = String(v || '').trim();
+  if (/^[0-9a-f]{3}$/i.test(s)) s = '#' + s.charAt(0) + s.charAt(0) + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2);
+  return /^#[0-9a-f]{6}$/i.test(s) ? s.toUpperCase() : '';
+}
+function hexToHsl(hex) {
+  var r = parseInt(hex.slice(1, 3), 16) / 255;
+  var g = parseInt(hex.slice(3, 5), 16) / 255;
+  var b = parseInt(hex.slice(5, 7), 16) / 255;
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  var h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
+  if (d) {
+    s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if (mx === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+  }
+  return [h, s * 100, l * 100];
+}
+function hslToHex(h, s, l) {
+  h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+  var c = (1 - Math.abs(2 * l - 1)) * s;
+  var x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  var m = l - c / 2, r = 0, g = 0, b = 0;
+  if (h < 60) { r = c; g = x; }
+  else if (h < 120) { r = x; g = c; }
+  else if (h < 180) { g = c; b = x; }
+  else if (h < 240) { g = x; b = c; }
+  else if (h < 300) { r = x; b = c; }
+  else { r = c; b = x; }
+  function hx(v) {
+    var t = Math.max(0, Math.min(255, Math.round((v + m) * 255)));
+    return ('0' + t.toString(16)).slice(-2);
+  }
+  return '#' + hx(r) + hx(g) + hx(b);
+}
+/* aksen kedua untuk gradien: #FE2C55 -> #25F4EE persis, selain itu hue +180 */
+function shiftAccent(hex) {
+  if (!hex) return '#25F4EE';
+  if (hex.toUpperCase() === '#FE2C55') return '#25F4EE';
+  var hsl = hexToHsl(hex);
+  return hslToHex(hsl[0] + 180, Math.min(96, Math.max(58, hsl[1])), Math.min(66, Math.max(46, hsl[2] + 6)));
+}
+
+/* host TikTok? (untuk peringatan, bukan blokir) */
+function isTiktokHost(link) {
+  try {
+    var h = new URL(link).hostname.toLowerCase();
+    return h === 'tiktok.com' || /(^|\.)tiktok\.com$/.test(h);
+  } catch (e) { return false; }
+}
+
+/* MODEL DATA */
+function pinHash(pin, salt) { return djb2s1(String(salt) + ':' + String(pin)); }
+function makePin(pin) {
+  var salt = 'mb' + Math.random().toString(36).slice(2, 10);
+  return { algo: 'djb2s1', salt: salt, hash: pinHash(pin, salt) };
+}
+function pinMatches(pin) {
+  var p = state && state.settings ? state.settings.pin : null;
+  if (!p || !p.salt || !p.hash) return false;
+  return pinHash(pin, p.salt) === String(p.hash).toLowerCase();
+}
+
+function defaultSettings() {
+  var salt = 'mb' + Math.random().toString(36).slice(2, 10);
+  return {
+    brandName: 'Rara Picks',
+    tagline: 'Barang viral, harga ramah dompet ✨',
+    avatar: { type: 'placeholder', value: 'g3' },
+    theme: 'auto',
+    accentColor: '#FE2C55',
+    currency: 'IDR',
+    showPrices: true,
+    footerText: 'Affiliate TikTok · harga bisa berubah kapan saja',
+    pin: { algo: 'djb2s1', salt: salt, hash: djb2s1(salt + ':1234') }
+  };
+}
+
+function demoState() {
+  var seed = readSeed();
+  var out = seed ? normalize(seed)
+    : { schemaVersion: 1, updatedAt: nowISO(), settings: defaultSettings(), products: [] };
+  out.updatedAt = nowISO();
+  return out;
+}
+
+function parsePhoto(raw) {
+  var def = { type: 'placeholder', value: 'g1', w: 900, h: 900, bytes: 0 };
+  if (!raw || typeof raw !== 'object') return def;
+  if (raw.type === 'url') {
+    var u = safeHttps(raw.value);
+    if (u) return { type: 'url', value: u, w: toInt(raw.w) || 900, h: toInt(raw.h) || 900, bytes: toInt(raw.bytes) || 0 };
+    return def;
+  }
+  if (raw.type === 'data') {
+    var d = safeImgSrc(raw.value, true);
+    if (d) return { type: 'data', value: d, w: toInt(raw.w) || 900, h: toInt(raw.h) || 900, bytes: toInt(raw.bytes) || d.length };
+    return def;
+  }
+  return { type: 'placeholder', value: pickGrad(raw.value), w: 900, h: 900, bytes: 0 };
+}
+
+function normAvatar(a) {
+  if (!a || typeof a !== 'object') return { type: 'placeholder', value: 'g3' };
+  if (a.type === 'url') {
+    var u = safeHttps(a.value);
+    return u ? { type: 'url', value: u } : { type: 'placeholder', value: 'g3' };
+  }
+  if (a.type === 'data') {
+    var d = safeImgSrc(a.value, true);
+    return d ? { type: 'data', value: d } : { type: 'placeholder', value: 'g3' };
+  }
+  return { type: 'placeholder', value: pickGrad(a.value) };
+}
+
+function normPin(p) {
+  if (!p || typeof p !== 'object') return null;
+  if (typeof p.salt !== 'string' || !p.salt) return null;
+  if (typeof p.hash !== 'string' || !/^[0-9a-f]{8}$/i.test(p.hash)) return null;
+  return { algo: 'djb2s1', salt: p.salt, hash: p.hash.toLowerCase() };
+}
+
+/* Produk: selalu lewat parser ini supaya tipe & string konsisten */
+function parseProduct(raw, index) {
+  var problems = [];
+  var now = nowISO();
+  if (!raw || typeof raw !== 'object') return { ok: false, problems: ['bukan objek'], product: null };
+
+  var name = clip(raw.name, 80);
+  if (!String(raw.name === null || raw.name === undefined ? '' : raw.name).trim()) problems.push('nama kosong');
+  else if (String(raw.name).trim().length > 80) problems.push('nama lebih dari 80 karakter');
+
+  var price = toInt(raw.price);
+  if (price === null || price < 0 || price > 999999999) { problems.push('harga diskon tidak valid'); price = null; }
+
+  var po = toInt(raw.priceOriginal);
+  if (po !== null && (po <= 0 || po > 999999999)) po = null;
+  if (po !== null && price !== null && po <= price) { problems.push('harga asli ≤ harga diskon (dikosongkan)'); po = null; }
+
+  var link = safeHttps(raw.link);
+  if (!link) problems.push('link bukan https://');
+
+  var product = {
+    id: typeof raw.id === 'string' && /^p_[a-z0-9]{1,24}$/i.test(raw.id) ? raw.id : uid(),
+    name: name,
+    photo: parsePhoto(raw.photo),
+    price: price === null ? 0 : price,
+    priceOriginal: po,
+    link: link,
+    badge: clip(raw.badge, 14),
+    note: clip(raw.note, 60),
+    visible: raw.visible === false ? false : true,
+    order: toInt(raw.order) !== null ? toInt(raw.order) : index * 10 + 10,
+    createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : now,
+    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : now
+  };
+  return { ok: !!(name && price !== null && link), problems: problems, product: product };
+}
+
+/**
+ * normalize(raw, rejects)
+ * rejects (opsional): array penampung produk yang ditolak, supaya pemanggil
+ * bisa memberi tahu user (tidak ada produk yang hilang diam-diam).
+ */
+function normalize(raw, rejects) {
+  var base = { settings: defaultSettings() };
+  if (!raw || typeof raw !== 'object') {
+    return { schemaVersion: 1, updatedAt: nowISO(), settings: base.settings, products: [] };
+  }
+  var s = raw.settings && typeof raw.settings === 'object' ? raw.settings : {};
+  var out = {
+    schemaVersion: 1,
+    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : nowISO(),
+    settings: {
+      brandName: clip(s.brandName, 40) || base.settings.brandName,
+      tagline: clip(s.tagline, 80),
+      avatar: normAvatar(s.avatar),
+      theme: ['auto', 'light', 'dark'].indexOf(s.theme) >= 0 ? s.theme : 'auto',
+      accentColor: normHex(s.accentColor) || '#FE2C55',
+      currency: 'IDR',
+      showPrices: s.showPrices === false ? false : true,
+      footerText: clip(s.footerText, 60),
+      pin: normPin(s.pin) || base.settings.pin
+    },
+    products: []
+  };
+  var arr = Object.prototype.toString.call(raw.products) === '[object Array]' ? raw.products : [];
+  var seen = {};
+  for (var i = 0; i < arr.length; i++) {
+    var r = parseProduct(arr[i], i);
+    if (!r.ok) {
+      if (rejects) {
+        rejects.push({
+          name: (arr[i] && arr[i].name) ? clip(arr[i].name, 40) : '(tanpa nama)',
+          why: r.problems.join('; ') || 'data tidak lengkap'
+        });
+      }
+      continue;
+    }
+    if (seen[r.product.id]) r.product.id = uid();
+    seen[r.product.id] = 1;
+    out.products.push(r.product);
+  }
+  out.products.sort(function (a, b) { return a.order - b.order; });
+  return out;
+}
+
+/* STORAGE */
+function readStored() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    var obj = JSON.parse(raw);
+    return obj && typeof obj === 'object' ? obj : null;
+  } catch (e) { return null; }
+}
+
+function readSeed() {
+  var node = $('mslb-seed');
+  if (!node) return null;
+  var raw = (node.textContent || '').trim();
+  if (!raw) return null;
+  try {
+    var obj = JSON.parse(raw);
+    return obj && typeof obj === 'object' && obj.settings ? obj : null;
+  } catch (e) { return null; }
+}
+
+function saveRaw(next) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+/**
+ * commit: ubah salinan state, simpan, baru jadikan state aktif.
+ * Kalau gagal simpan (QuotaExceeded) state lama tetap dipakai -> tidak ada render setengah tersimpan.
+ */
+function commit(mutator) {
+  var prev = state;
+  var next = clone(state);
+  mutator(next);
+  next.schemaVersion = 1;
+  next.updatedAt = nowISO();
+  if (saveRaw(next)) {
+    state = next;
+    renderAll();
+    return true;
+  }
+  state = prev;
+  renderAll();
+  showQuota(next);
+  return false;
+}
+
+/* PIN ATTEMPT / LOCKOUT
+   Penghitung selalu dicerminkan ke memori (memAttempts) supaya tetap jalan
+   kalau localStorage.setItem gagal (private mode / kuota penuh). */
+var memAttempts = { fails: 0, lockUntil: 0 };
+
+function readAttempts() {
+  var stored = { fails: 0, lockUntil: 0 };
+  try {
+    var raw = localStorage.getItem(AKEY);
+    var o = raw ? JSON.parse(raw) : null;
+    stored = { fails: toInt(o && o.fails) || 0, lockUntil: toInt(o && o.lockUntil) || 0 };
+  } catch (e) { stored = { fails: 0, lockUntil: 0 }; }
+  /* gabungkan: yang paling ketat menang */
+  return {
+    fails: Math.max(stored.fails, memAttempts.fails),
+    lockUntil: Math.max(stored.lockUntil, memAttempts.lockUntil)
+  };
+}
+function writeAttempts(a) {
+  var next = {
+    fails: toInt(a && a.fails) || 0,
+    lockUntil: toInt(a && a.lockUntil) || 0
+  };
+  memAttempts = next;
+  try { localStorage.setItem(AKEY, JSON.stringify(next)); } catch (e) {}
+}
+function lockedLeft() {
+  var a = readAttempts();
+  return a.lockUntil > Date.now() ? Math.ceil((a.lockUntil - Date.now()) / 1000) : 0;
+}
+
+/* TEMA */
+function resolvedTheme() {
+  var t = state.settings.theme;
+  if (t === 'light' || t === 'dark') return t;
+  try { return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  catch (e) { return 'dark'; }
+}
+function applyTheme() {
+  var html = document.documentElement;
+  html.setAttribute('data-theme', resolvedTheme());
+  var accent = normHex(state.settings.accentColor) || '#FE2C55';
+  html.style.setProperty('--accent', accent);
+  html.style.setProperty('--accent2', shiftAccent(accent));
+}
+
+/* RENDER PUBLIK */
+function sortedProducts() {
+  return state.products.slice().sort(function (a, b) {
+    if (a.order !== b.order) return a.order - b.order;
+    return String(a.createdAt).localeCompare(String(b.createdAt));
+  });
+}
+function visibleProducts() {
+  var all = sortedProducts(), out = [];
+  for (var i = 0; i < all.length; i++) if (all[i].visible) out.push(all[i]);
+  return out;
+}
+function discountPercent(p) {
+  var po = Number(p.priceOriginal), pr = Number(p.price);
+  if (!isFinite(po) || !isFinite(pr) || !(po > pr) || po <= 0) return 0;
+  /* floor: 0,5% jangan menggelembung jadi 1% */
+  var pct = Math.floor((1 - pr / po) * 100);
+  return pct > 0 ? pct : 0;
+}
+
+function avatarNode() {
+  var a = state.settings.avatar || { type: 'placeholder', value: 'g3' };
+  var brand = state.settings.brandName || 'Toko Saya';
+  var src = a.type === 'placeholder' ? '' : safeImgSrc(a.value, true);
+  var ava = el('div', 'ava');
+  if (src) {
+    var img = el('img', { src: src, alt: '', width: 76, height: 76, decoding: 'async' });
+    img.addEventListener('error', function () {
+      ava.textContent = '';
+      ava.classList.add('ph', pickGrad('', brand));
+      ava.appendChild(document.createTextNode(initials(brand)));
+    });
+    ava.appendChild(img);
+  } else {
+    ava.classList.add('ph', pickGrad(a.value, brand));
+    ava.appendChild(document.createTextNode(initials(brand)));
+  }
+  return el('div', 'avawrap', ava);
+}
+
+function renderHeader() {
+  var s = state.settings;
+  var host = $('pubHeader');
+  host.textContent = '';
+  host.appendChild(avatarNode());
+  host.appendChild(el('div', 'hinfo', [
+    el('h1', { 'class': 'h1', text: s.brandName || 'Toko Saya' }),
+    s.tagline ? el('p', { 'class': 'tag', text: s.tagline }) : null
+  ]));
+}
+
+function renderSearch() {
+  var host = $('searchWrap');
+  host.textContent = '';
+  /* strip promo: hanya kalau benar-benar ada produk tampil yang diskonnya ≥ 1%
+     dan harga memang ditampilkan (jangan klaim diskon tanpa harga) */
+  var anyDeal = false;
+  for (var d = 0; d < state.products.length; d++) {
+    var dp = state.products[d];
+    if (dp.visible && discountPercent(dp) >= 1) { anyDeal = true; break; }
+  }
+  if (anyDeal && state.settings.showPrices) {
+    host.appendChild(el('div', 'strip', [
+      el('span', { 'class': 'dot', 'aria-hidden': 'true' }),
+      el('span', { text: '🔥 Diskon hari ini — cek sebelum kehabisan' })
+    ]));
+  }
+  if (!state.products.length) return;
+
+  var input = el('input', {
+    type: 'search', id: 'q', placeholder: 'Cari produk…',
+    'aria-label': 'Cari produk', autocomplete: 'off', enterkeyhint: 'search'
+  });
+  input.value = query;
+  var clearBtn = el('button', {
+    type: 'button', class: 'srchclear' + (query ? ' on' : ''), 'aria-label': 'Hapus pencarian'
+  }, icon('close'));
+  input.addEventListener('input', function () {
+    query = input.value;
+    clearBtn.classList.toggle('on', !!query);
+    renderGrid();
+  });
+  clearBtn.addEventListener('click', function () {
+    input.value = ''; query = '';
+    clearBtn.classList.remove('on');
+    renderGrid();
+    input.focus();
+  });
+  host.appendChild(el('div', 'srch',
+    el('div', 'srchbox', [icon('search'), input, clearBtn])
+  ));
+}
+
+function emptyState(kind) {
+  var box = el('div', 'empty');
+  box.appendChild(el('div', { 'class': 'big', text: kind === 'noresult' ? '🔍' : '🛍️' }));
+  if (kind === 'noresult') {
+    box.appendChild(el('p', { text: 'Produk tidak ditemukan.' }));
+    box.appendChild(el('p', { 'class': 'sm', text: 'Coba kata kunci lain atau hapus pencarian.' }));
+  } else {
+    box.appendChild(el('p', { text: 'Belum ada produk yang tampil.' }));
+    box.appendChild(el('p', { 'class': 'sm', text: 'Pemilik: buka Admin di bawah.' }));
+  }
+  return box;
+}
+
+function phNode(p) {
+  return el('div', {
+    'class': 'ph ' + pickGrad(p.photo && p.photo.value, p.id),
+    'aria-hidden': 'true',
+    text: initials(p.name)
+  });
+}
+
+function thumbNode(p) {
+  var t = el('div', 'thumb');
+  var src = p.photo && p.photo.type !== 'placeholder' ? safeImgSrc(p.photo.value, true) : '';
+  if (src) {
+    var img = el('img', {
+      src: src, alt: p.name,
+      width: (p.photo.w || 900), height: (p.photo.h || 900),
+      loading: 'lazy', decoding: 'async'
+    });
+    img.addEventListener('error', function () {
+      if (img.parentNode === t) { t.removeChild(img); t.appendChild(phNode(p)); }
+    });
+    t.appendChild(img);
+  } else {
+    t.appendChild(phNode(p));
+  }
+  var pct = discountPercent(p);
+  /* jangan klaim diskon kalau harga disembunyikan; persen < 1 tidak ditampilkan */
+  if (pct >= 1 && state.settings.showPrices) {
+    t.appendChild(el('div', { 'class': 'dsc', text: '-' + pct + '%' }));
+  }
+  if (p.badge) t.appendChild(el('div', { 'class': 'tb', text: p.badge }));
+  return t;
+}
+
+function cardNode(p) {
+  var link = safeHttps(p.link);
+  var attrs = {
+    'class': 'card',
+    target: '_blank',
+    rel: 'nofollow sponsored noopener noreferrer',
+    'aria-label': p.name
+  };
+  if (link) attrs.href = link;
+  var a = el('a', attrs);
+  a.appendChild(thumbNode(p));
+
+  var body = el('div', 'cbody');
+  body.appendChild(el('div', { 'class': 'pname', text: p.name }));
+  if (state.settings.showPrices) {
+    var prices = el('div', 'prices');
+    prices.appendChild(el('span', { 'class': 'pnow', text: fmtPrice(p.price) }));
+    if (Number(p.priceOriginal) > Number(p.price)) {
+      prices.appendChild(el('span', { 'class': 'pold', text: fmtPrice(p.priceOriginal) }));
+    }
+    body.appendChild(prices);
+  }
+  if (p.note) body.appendChild(el('div', { 'class': 'pnote', text: p.note }));
+  a.appendChild(body);
+  return a;
+}
+
+function renderGrid() {
+  var host = $('pubMain');
+  host.textContent = '';
+  var list = visibleProducts();
+  var q = String(query || '').trim().toLowerCase();
+  if (q) {
+    var filtered = [];
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].name).toLowerCase().indexOf(q) >= 0) filtered.push(list[i]);
+    }
+    list = filtered;
+  }
+  if (!list.length) { host.appendChild(emptyState(q ? 'noresult' : 'none')); return; }
+
+  var grid = el('div', 'grid');
+  for (var j = 0; j < list.length; j++) {
+    var card = cardNode(list[j]);
+    card.style.animationDelay = Math.min(j * 26, 240) + 'ms';
+    grid.appendChild(card);
+  }
+  host.appendChild(grid);
+}
+
+function renderFooter() {
+  var host = $('pubFooter');
+  host.textContent = '';
+  if (state.settings.footerText) {
+    host.appendChild(el('div', { text: state.settings.footerText }));
+  }
+  var btn = el('button', {
+    'class': 'adminBtn', type: 'button', 'aria-label': 'Buka panel admin'
+  }, [icon('lock'), el('span', { text: 'Admin' })]);
+  btn.addEventListener('click', openPin);
+  host.appendChild(btn);
+  host.appendChild(el('div', {
+    style: { marginTop: '10px', fontSize: '10.5px', opacity: '.65' },
+    text: 'Mini showcase affiliate · hemat kuota, jalan offline'
+  }));
+}
+
+function renderAll() {
+  applyTheme();
+  renderHeader();
+  renderSearch();
+  renderGrid();
+  renderFooter();
+  if (adminOpen) renderAdmin();
+}
+
+/* LAYER (overlay/modal) + TOAST */
+function layer(cls) {
+  var ov = el('div', { 'class': 'ov' + (cls ? ' ' + cls : '') });
+  var self = { ov: ov, close: close, onClose: null };
+  var closed = false;
+  var returnFocus = document.activeElement;   /* pemicu, dipakai lagi saat layer ditutup */
+
+  function focusables() {
+    var nodes = ov.querySelectorAll(
+      'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+    );
+    var out = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.getAttribute('aria-hidden') === 'true') continue;
+      if (n.offsetWidth || n.offsetHeight || n.getClientRects().length) out.push(n);
+    }
+    return out;
+  }
+  function isModal() { return !!ov.querySelector('[aria-modal="true"]'); }
+
+  /* trap Tab / Shift+Tab di dalam layer (hanya layer aria-modal) */
+  ov.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !isModal()) return;
+    var list = focusables();
+    if (!list.length) { e.preventDefault(); return; }
+    var first = list[0], last = list[list.length - 1];
+    var act = document.activeElement;
+    if (e.shiftKey) {
+      if (act === first || !ov.contains(act)) { e.preventDefault(); last.focus(); }
+    } else if (act === last || !ov.contains(act)) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  function close() {
+    if (closed) return;
+    closed = true;
+    if (ov.parentNode) ov.parentNode.removeChild(ov);
+    var i = layerStack.indexOf(close);
+    if (i >= 0) layerStack.splice(i, 1);
+    if (self.onClose) { try { self.onClose(); } catch (e) {} }
+    /* kembalikan fokus ke pemicu */
+    try {
+      if (returnFocus && returnFocus.focus && document.contains(returnFocus)) returnFocus.focus();
+    } catch (e) {}
+  }
+  layerStack.push(close);
+  document.body.appendChild(ov);
+  /* fokus awal ke elemen pertama (konten layer diisi setelah pemanggilan ini) */
+  setTimeout(function () {
+    if (closed) return;
+    var list = focusables();
+    if (list.length) { try { list[0].focus(); } catch (e) {} }
+  }, 0);
+  return self;
+}
+
+function closeTopLayer() {
+  if (!layerStack.length) return false;
+  var fn = layerStack[layerStack.length - 1];
+  fn();
+  return true;
+}
+function closeAllLayers() {
+  while (layerStack.length) {
+    var fn = layerStack[layerStack.length - 1];
+    try { fn(); } catch (e) { layerStack.pop(); }
+  }
+}
+
+function toast(message, actionLabel, actionFn, ms, isDanger) {
+  var host = $('toastHost');
+  if (!host) return;
+  var box = el('div', { 'class': 'toast', role: 'status' });
+  box.appendChild(el('span', { 'class': 'tmsg', text: message }));
+  var timer = null;
+  function dismiss() {
+    if (timer) clearTimeout(timer);
+    if (box.parentNode) box.parentNode.removeChild(box);
+  }
+  if (actionLabel) {
+    var btn = el('button', { type: 'button', 'class': isDanger ? 'accent' : '', text: actionLabel });
+    btn.addEventListener('click', function () {
+      dismiss();
+      if (actionFn) actionFn();
+    });
+    box.appendChild(btn);
+  }
+  host.appendChild(box);
+  timer = setTimeout(dismiss, ms || 5000);
+}
+
+function confirmDialog(o) {
+  var L = layer('center');
+  var dlg = el('div', { 'class': 'dlg', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.title || 'Konfirmasi' });
+  dlg.appendChild(el('h3', { text: o.title || 'Konfirmasi' }));
+  if (o.message) dlg.appendChild(el('p', { text: o.message }));
+  if (o.extra) dlg.appendChild(o.extra);
+  var acts = el('div', 'acts');
+  var cancel = el('button', { 'class': 'btn ghost', type: 'button', text: o.cancelLabel || 'Batal' });
+  cancel.addEventListener('click', L.close);
+  var ok = el('button', {
+    'class': 'btn ' + (o.danger ? 'danger' : 'primary'),
+    type: 'button',
+    text: o.confirmLabel || 'Ya'
+  });
+  ok.addEventListener('click', function () {
+    if (o.onConfirm) o.onConfirm();
+    L.close();
+  });
+  acts.appendChild(cancel);
+  acts.appendChild(ok);
+  dlg.appendChild(acts);
+  L.ov.appendChild(dlg);
+  return L;
+}
+
+/* PIN GATE */
+function openPin() {
+  if (adminOpen) return;
+  var L = layer('center');
+  var card = el('div', { 'class': 'pin', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Panel admin' });
+  card.appendChild(el('h3', {}, [icon('lock'), el('span', { text: 'Panel Admin' })]));
+  card.appendChild(el('p', { 'class': 'psub', text: 'Masukkan PIN untuk mengelola produk.' }));
+
+  var input = el('input', {
+    'class': 'pinInput', id: 'pinInput', type: 'tel', inputmode: 'numeric',
+    maxlength: '6', autocomplete: 'off', 'aria-label': 'PIN admin',
+    placeholder: '••••', autocapitalize: 'off', spellcheck: 'false'
+  });
+  card.appendChild(input);
+
+  var msg = el('div', { 'class': 'pinmsg', role: 'status' });
+  card.appendChild(msg);
+
+  var acts = el('div', 'acts');
+  var cancel = el('button', { 'class': 'btn ghost', type: 'button', text: 'Batal' });
+  var submit = el('button', { 'class': 'btn primary', type: 'button', text: 'Buka' });
+  acts.appendChild(cancel);
+  acts.appendChild(submit);
+  card.appendChild(acts);
+  card.appendChild(el('p', {
+    'class': 'psub', style: { marginTop: '11px', fontSize: '11px', opacity: '.8' },
+    text: 'PIN awal 1234 — segera ganti di tab Pengaturan.'
+  }));
+
+  input.addEventListener('input', function () {
+    var v = input.value.replace(/\D+/g, '').slice(0, 6);
+    if (v !== input.value) input.value = v;
+  });
+
+  var tick = null;
+  var disposed = false;   /* layer sudah ditutup? */
+  function setLockUI(sec) {
+    if (sec > 0) {
+      input.disabled = true;
+      submit.disabled = true;
+      msg.style.color = '#FFD166';
+      msg.textContent = 'Terlalu banyak percobaan. Coba lagi dalam ' + sec + ' detik.';
+    } else {
+      input.disabled = false;
+      submit.disabled = false;
+      msg.style.color = '';
+      msg.textContent = '';
+    }
+  }
+  function startLock(sec) {
+    var left = sec;
+    setLockUI(left);
+    if (tick) clearInterval(tick);
+    tick = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearInterval(tick); tick = null;
+        writeAttempts({ fails: 0, lockUntil: 0 });
+        setLockUI(0);
+        input.focus();
+      } else {
+        setLockUI(left);
+      }
+    }, 1000);
+  }
+  L.onClose = function () {
+    disposed = true;
+    if (tick) { clearInterval(tick); tick = null; }
+  };
+
+  function shakeWith(text) {
+    msg.style.color = '#FF8FA3';
+    msg.textContent = text;
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+
+  /* delay progresif antar percobaan gagal: 300ms × jumlah percobaan.
+     Tetap berlaku walau localStorage.setItem gagal (private mode/kuota). */
+  function afterFailDelay(fails, fn) {
+    var wait = 300 * fails;
+    input.disabled = true;
+    submit.disabled = true;
+    setTimeout(function () {
+      if (disposed) return;
+      input.disabled = false;
+      submit.disabled = false;
+      fn();
+    }, wait);
+  }
+
+  function tryOpen() {
+    if (input.disabled) return;
+    var pin = input.value.replace(/\D+/g, '');
+    if (pin.length < 4) { shakeWith('PIN minimal 4 angka.'); return; }
+    if (pinMatches(pin)) {
+      writeAttempts({ fails: 0, lockUntil: 0 });
+      L.close();
+      openAdmin();
+      return;
+    }
+    var a = readAttempts();
+    var fails = (a.fails || 0) + 1;
+    afterFailDelay(fails, function () {
+      if (fails >= MAX_FAILS) {
+        writeAttempts({ fails: 0, lockUntil: Date.now() + LOCK_MS });
+        input.value = '';
+        startLock(Math.ceil(LOCK_MS / 1000));
+        shakeWith('PIN salah 5 kali. Tunggu 30 detik.');
+        return;
+      }
+      writeAttempts({ fails: fails, lockUntil: 0 });
+      input.value = '';
+      shakeWith('PIN salah. Sisa percobaan: ' + (MAX_FAILS - fails) + '.');
+      input.focus();
+    });
+  }
+
+  submit.addEventListener('click', tryOpen);
+  cancel.addEventListener('click', L.close);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); tryOpen(); }
+  });
+  L.ov.addEventListener('click', function (e) {
+    if (e.target === L.ov) L.close();
+  });
+
+  L.ov.appendChild(card);
+  var leftSec = lockedLeft();
+  if (leftSec > 0) startLock(leftSec);
+  else setTimeout(function () { try { input.focus(); } catch (e) {} }, 50);
+}
+
+/* PANEL ADMIN — SHELL */
+function openAdmin() {
+  adminOpen = true;
+  adminTab = 'produk';
+  document.body.classList.add('noScroll');
+  renderAdmin();
+}
+
+function closeAdmin() {
+  closeAllLayers();
+  adminOpen = false;
+  document.body.classList.remove('noScroll');
+  var host = $('adminHost');
+  if (host) host.textContent = '';
+}
+
+function renderAdmin() {
+  var host = $('adminHost');
+  if (!host) return;
+  if (!adminOpen) { host.textContent = ''; return; }
+
+  var prevBody = $('adminBody');
+  var scroll = prevBody ? prevBody.scrollTop : 0;
+  host.textContent = '';
+
+  var vis = visibleProducts().length;
+  var head = el('div', 'ahead', [
+    el('div', 'h', [
+      el('h2', { text: 'Panel Admin' }),
+      el('div', { 'class': 'sub', text: state.products.length + ' produk · ' + vis + ' tampil' })
+    ])
+  ]);
+  var closeBtn = el('button', {
+    'class': 'iconBtn', type: 'button', 'aria-label': 'Tutup panel admin'
+  }, icon('close'));
+  closeBtn.addEventListener('click', closeAdmin);
+  head.appendChild(closeBtn);
+
+  var tabs = el('div', { 'class': 'tabs', role: 'tablist' });
+  var defs = [['produk', 'Produk'], ['setelan', 'Pengaturan'], ['data', 'Data']];
+  for (var i = 0; i < defs.length; i++) {
+    (function (key, label) {
+      var b = el('button', {
+        'class': 'tab', type: 'button', role: 'tab',
+        'aria-selected': adminTab === key ? 'true' : 'false', text: label
+      });
+      b.addEventListener('click', function () {
+        if (adminTab === key) return;
+        adminTab = key;
+        renderAdmin();
+      });
+      tabs.appendChild(b);
+    })(defs[i][0], defs[i][1]);
+  }
+
+  var body = el('div', { 'class': 'abody', id: 'adminBody' });
+  if (adminTab === 'produk') body.appendChild(productsTab());
+  else if (adminTab === 'setelan') body.appendChild(settingsTab());
+  else body.appendChild(dataTab());
+
+  host.appendChild(el('div', 'admin',
+    el('div', 'adminInner', [head, tabs, body])
+  ));
+  /* setelah node hidup di DOM, baru pulihkan posisi scroll */
+  body.scrollTop = scroll;
+}
+
+/* TAB PRODUK */
+function findProduct(st, id) {
+  for (var i = 0; i < st.products.length; i++) if (st.products[i].id === id) return st.products[i];
+  return null;
+}
+function reorder(st) {
+  st.products.sort(function (a, b) { return a.order - b.order; });
+  for (var i = 0; i < st.products.length; i++) st.products[i].order = (i + 1) * 10;
+}
+function fmtBytes(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(2) + ' MB';
+}
+function stateBytes() {
+  var json = JSON.stringify(state);
+  try { return new Blob([json]).size; } catch (e) { return json.length; }
+}
+
+function miniBtn(iconName, label, disabled, handler, extraClass) {
+  var b = el('button', {
+    'class': 'mini' + (extraClass ? ' ' + extraClass : ''),
+    type: 'button', 'aria-label': label, title: label
+  }, icon(iconName));
+  if (disabled) b.disabled = true;
+  if (handler) b.addEventListener('click', handler);
+  return b;
+}
+
+function moveProduct(id, dir) {
+  var list = sortedProducts();
+  var idx = -1, k;
+  for (k = 0; k < list.length; k++) if (list[k].id === id) idx = k;
+  var j = idx + dir;
+  if (idx < 0 || j < 0 || j >= list.length) return;
+  var ids = [];
+  for (k = 0; k < list.length; k++) ids.push(list[k].id);
+  var tmp = ids[idx]; ids[idx] = ids[j]; ids[j] = tmp;
+  commit(function (next) {
+    for (var n = 0; n < ids.length; n++) {
+      var p = findProduct(next, ids[n]);
+      if (p) p.order = (n + 1) * 10;
+    }
+    next.products.sort(function (a, b) { return a.order - b.order; });
+  });
+}
+
+function toggleVisible(id) {
+  commit(function (next) {
+    var p = findProduct(next, id);
+    if (p) { p.visible = !p.visible; p.updatedAt = nowISO(); }
+  });
+}
+
+function deleteProduct(id) {
+  var list = sortedProducts();
+  var prod = null, idx = -1, i;
+  for (i = 0; i < list.length; i++) if (list[i].id === id) { prod = list[i]; idx = i; }
+  if (!prod) return;
+
+  var idsBefore = [];
+  for (i = 0; i < list.length; i++) idsBefore.push(list[i].id);
+
+  confirmDialog({
+    title: 'Hapus produk?',
+    message: 'Hapus «' + prod.name + '»? Tidak bisa dibatalkan.',
+    confirmLabel: 'Hapus',
+    danger: true,
+    onConfirm: function () {
+      var snapshot = clone(prod);
+      var done = commit(function (next) {
+        var keep = [];
+        for (var j = 0; j < next.products.length; j++) if (next.products[j].id !== id) keep.push(next.products[j]);
+        next.products = keep;
+        reorder(next);
+      });
+      if (!done) return;
+      toast('Produk dihapus.', 'Undo', function () {
+        commit(function (next) {
+          next.products.push(clone(snapshot));
+          next.products.sort(function (a, b) {
+            var ia = idsBefore.indexOf(a.id), ib = idsBefore.indexOf(b.id);
+            if (ia < 0) ia = 99999;
+            if (ib < 0) ib = 99999;
+            return ia - ib;
+          });
+          reorder(next);
+        });
+      }, 5000, true);
+    }
+  });
+}
+
+function productRow(p, idx, total) {
+  var row = el('div', { 'class': 'row' + (p.visible ? '' : ' hiddenP') });
+
+  var th = el('div', 'th');
+  var src = p.photo && p.photo.type !== 'placeholder' ? safeImgSrc(p.photo.value, true) : '';
+  if (src) {
+    var img = el('img', { src: src, alt: '', width: 48, height: 48, loading: 'lazy', decoding: 'async' });
+    img.addEventListener('error', function () {
+      if (img.parentNode === th) { th.removeChild(img); th.appendChild(phNode(p)); }
+    });
+    th.appendChild(img);
+  } else {
+    th.appendChild(phNode(p));
+  }
+  row.appendChild(th);
+
+  var meta = el('div', 'meta');
+  meta.appendChild(el('div', { 'class': 'rn', text: p.name }));
+  var rp = el('div', 'rp', el('b', { text: fmtPrice(p.price) }));
+  if (Number(p.priceOriginal) > Number(p.price)) {
+    rp.appendChild(el('span', { text: fmtPrice(p.priceOriginal) }));
+  }
+  if (!p.visible) rp.appendChild(el('span', { text: '· disembunyikan' }));
+  meta.appendChild(rp);
+  row.appendChild(meta);
+
+  var acts = el('div', 'acts');
+  acts.appendChild(el('span', { 'class': 'orderTag', text: '#' + (idx + 1) }));
+
+  acts.appendChild(miniBtn('up', 'Naikkan urutan', idx === 0, function () { moveProduct(p.id, -1); }));
+  acts.appendChild(miniBtn('down', 'Turunkan urutan', idx === total - 1, function () { moveProduct(p.id, 1); }));
+
+  var eyeBtn = miniBtn(p.visible ? 'eye' : 'eyeOff', p.visible ? 'Sembunyikan dari publik' : 'Tampilkan ke publik', false, function () { toggleVisible(p.id); });
+  if (p.visible) eyeBtn.classList.add('on');
+  acts.appendChild(eyeBtn);
+
+  acts.appendChild(miniBtn('pen', 'Edit produk', false, function () { openProductForm(p); }));
+  acts.appendChild(miniBtn('trash', 'Hapus produk', false, function () { deleteProduct(p.id); }, 'del'));
+
+  row.appendChild(acts);
+  return row;
+}
+
+function productsTab() {
+  var frag = document.createDocumentFragment();
+  var vis = visibleProducts().length;
+
+  frag.appendChild(el('div', 'band', [
+    el('b', { text: String(state.products.length) }), ' produk · ',
+    el('b', { text: String(vis) }), ' tampil · estimasi ukuran ≈ ',
+    el('b', { text: fmtBytes(stateBytes()) })
+  ]));
+
+  var add = el('button', { 'class': 'btn primary block', type: 'button' }, [
+    icon('plus'), el('span', { text: 'Tambah Produk' })
+  ]);
+  add.addEventListener('click', function () { openProductForm(null); });
+  frag.appendChild(add);
+
+  var list = sortedProducts();
+  if (!list.length) {
+    frag.appendChild(el('p', {
+      'class': 'kv',
+      style: { marginTop: '16px', textAlign: 'center' },
+      text: 'Belum ada produk. Tekan “Tambah Produk” untuk mulai.'
+    }));
+    return frag;
+  }
+
+  frag.appendChild(el('div', { 'class': 'sect', text: 'Daftar Produk (' + list.length + ')' }));
+  for (var i = 0; i < list.length; i++) frag.appendChild(productRow(list[i], i, list.length));
+  frag.appendChild(el('p', {
+    'class': 'kv',
+    style: { marginTop: '10px' },
+    text: 'Urutan tampil publik mengikuti tombol ↑ ↓. Setiap perubahan langsung disimpan di HP ini.'
+  }));
+  return frag;
+}
+
+/* KOMPRESI FOTO */
+function compressImage(file, maxSide) {
+  maxSide = maxSide || MAX_UPLOAD;
+  return new Promise(function (resolve, reject) {
+    if (!file || !/^image\//i.test(file.type || '')) {
+      reject(new Error('File harus berupa gambar.'));
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = function () { reject(new Error('Foto gagal dibaca. Coba file lain.')); };
+    reader.onload = function () {
+      var img = new Image();
+      img.onerror = function () { reject(new Error('File harus berupa gambar.')); };
+      img.onload = function () {
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if (!w || !h) { reject(new Error('File harus berupa gambar.')); return; }
+
+        /* tangga kompresi: kualitas dulu, lalu dimensi, sampai ≤ MAX_BYTES */
+        var steps = [[900, 0.8], [900, 0.6], [720, 0.6], [560, 0.5], [450, 0.5]];
+        var si = 0;
+        function attempt() {
+          var step = steps[si];
+          var side = Math.min(step[0], maxSide);
+          var scale = Math.min(1, side / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) { reject(new Error('Browser ini belum bisa memproses gambar.')); return; }
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+
+          var url;
+          try { url = canvas.toDataURL('image/jpeg', step[1]); }
+          catch (e) { reject(new Error('Foto tidak bisa diproses. Coba foto lain.')); return; }
+          var bytes = Math.round((url.length - 23) * 3 / 4);
+          if (bytes <= MAX_BYTES) {
+            resolve({ type: 'data', value: url, w: cw, h: ch, bytes: bytes });
+            return;
+          }
+          si++;
+          if (si < steps.length) { attempt(); return; }
+          reject(new Error('Foto terlalu besar, coba foto lain.'));
+        }
+        attempt();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* VALIDASI PRODUK */
+function validateDraft(d) {
+  var errs = {};
+  var rawName = String(d.name === null || d.name === undefined ? '' : d.name).trim();
+  if (!rawName || rawName.length > 80) errs.name = 'Nama produk wajib diisi (maks 80 karakter).';
+
+  var price = d.price;
+  if (price === null || price === undefined || !isFinite(price) || Math.floor(price) !== price || price < 0 || price > 999999999) {
+    errs.price = 'Harga diskon harus angka.';
+  } else if (price === 0) {
+    errs.price = 'Harga diskon tidak boleh 0.';
+  }
+  if (d.priceOriginal !== null && d.priceOriginal !== undefined && d.priceOriginal !== '') {
+    var po = d.priceOriginal;
+    if (!isFinite(po) || Math.floor(po) !== po || po <= 0 || po > 999999999) {
+      errs.priceOriginal = 'Harga asli harus lebih besar dari harga diskon.';
+    } else if (price !== null && price !== undefined && isFinite(price) && !(po > price)) {
+      errs.priceOriginal = 'Harga asli harus lebih besar dari harga diskon.';
+    }
+  }
+
+  var link = String(d.link || '').trim();
+  if (!link || !safeHttps(link)) errs.link = 'Link harus diawali https://';
+
+  if (d.photo && d.photo.type === 'url' && !safeHttps(d.photo.value)) {
+    errs.photo = 'URL foto harus diawali https://';
+  }
+  return errs;
+}
+
+/* FORM PRODUK */
+function openProductForm(existing) {
+  var isNew = !existing;
+  var draft = existing ? clone(existing) : {
+    id: uid(),
+    name: '',
+    photo: { type: 'placeholder', value: 'g1', w: 900, h: 900, bytes: 0 },
+    price: null,
+    priceOriginal: null,
+    link: '',
+    badge: '',
+    note: '',
+    visible: true,
+    order: 9999,
+    createdAt: nowISO(),
+    updatedAt: nowISO()
+  };
+
+  var L = layer();
+  var sheet = el('div', { 'class': 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': isNew ? 'Tambah produk' : 'Edit produk' });
+  var head = el('div', 'shead', [el('h3', { text: isNew ? 'Tambah Produk' : 'Edit Produk' })]);
+  var xBtn = el('button', { 'class': 'iconBtn sm', type: 'button', 'aria-label': 'Tutup form' }, icon('close'));
+  xBtn.addEventListener('click', L.close);
+  head.appendChild(xBtn);
+
+  var body = el('div', 'sbody');
+
+  /* --- foto: preview, tab sumber, panel --- */
+  var photoBox = el('div', 'photobox');
+  var photoTabs = el('div', { 'class': 'ph-tabs', role: 'tablist' });
+  var photoPanel = el('div', {});
+  var photoErr = el('div', { 'class': 'err', role: 'alert' });
+
+  var activeTab = draft.photo.type === 'data' ? 'upload' : (draft.photo.type === 'url' ? 'url' : 'placeholder');
+
+  function paintPreview() {
+    photoBox.textContent = '';
+    var ph = draft.photo || { type: 'placeholder', value: 'g1' };
+    if (ph.type === 'placeholder') {
+      photoBox.appendChild(phNode({
+        id: draft.id, name: draft.name || 'Produk', photo: { value: ph.value }
+      }));
+      return;
+    }
+    var src = safeImgSrc(ph.value, true);
+    if (!src) {
+      photoBox.appendChild(el('div', { 'class': 'ph ' + pickGrad('', draft.id), text: 'FOTO' }));
+      return;
+    }
+    var im = el('img', {
+      src: src, alt: 'Pratinjau foto produk',
+      width: ph.w || 900, height: ph.h || 900, decoding: 'async'
+    });
+    im.addEventListener('error', function () {
+      photoBox.textContent = '';
+      photoBox.appendChild(el('div', { 'class': 'ph ' + pickGrad('', draft.id), text: 'FOTO' }));
+      photoErr.style.color = '#FF7A93';
+      photoErr.textContent = 'Gambar tidak bisa dimuat. Periksa URL-nya.';
+    });
+    photoBox.appendChild(im);
+  }
+
+  function paintTabs() {
+    photoTabs.textContent = '';
+    var defs = [['upload', 'Upload'], ['url', 'URL'], ['placeholder', 'Placeholder']];
+    for (var i = 0; i < defs.length; i++) {
+      (function (key, label) {
+        var b = el('button', {
+          'class': 'ph-tab', type: 'button', role: 'tab',
+          'aria-selected': activeTab === key ? 'true' : 'false', text: label
+        });
+        b.addEventListener('click', function () {
+          if (activeTab === key) return;
+          activeTab = key;
+          if (key === 'placeholder') {
+            draft.photo = { type: 'placeholder', value: 'g1', w: 900, h: 900, bytes: 0 };
+            paintPreview();
+          }
+          paintTabs();
+          paintPanel();
+        });
+        photoTabs.appendChild(b);
+      })(defs[i][0], defs[i][1]);
+    }
+  }
+
+  function handleFile(e) {
+    var input = e.target;
+    var f = input.files && input.files[0];
+    if (!f) return;
+    photoErr.style.color = '#FF7A93';
+    if (!/^image\//i.test(f.type || '')) {
+      photoErr.textContent = 'File harus berupa gambar.';
+      input.value = '';
+      return;
+    }
+    photoErr.style.color = '';
+    photoErr.textContent = 'Memproses foto…';
+    compressImage(f).then(function (res) {
+      draft.photo = res;
+      photoErr.textContent = '';
+      paintPreview();
+      paintPanel();
+    }, function (err) {
+      photoErr.style.color = '#FF7A93';
+      photoErr.textContent = (err && err.message) ? err.message : 'Foto gagal diproses.';
+      input.value = '';
+    });
+  }
+
+  function paintPanel() {
+    photoPanel.textContent = '';
+    if (activeTab === 'upload') {
+      var lab = el('label', 'btn block fileBtn', [
+        icon('upload'), el('span', { text: 'Pilih foto dari galeri' })
+      ]);
+      lab.appendChild(el('input', {
+        type: 'file', accept: 'image/*', 'aria-label': 'Pilih foto produk', onchange: handleFile
+      }));
+      photoPanel.appendChild(lab);
+      photoPanel.appendChild(el('p', { 'class': 'hint', text: 'Foto dikecilkan otomatis (sisi terpanjang 900px, JPEG ±200 KB).' }));
+      return;
+    }
+    if (activeTab === 'url') {
+      var urlInp = el('input', {
+        'class': 'inp', type: 'url', inputmode: 'url', autocomplete: 'off',
+        placeholder: 'https://contoh.com/foto.jpg', 'aria-label': 'URL foto'
+      });
+      urlInp.value = draft.photo.type === 'url' ? draft.photo.value : '';
+      urlInp.addEventListener('input', function () {
+        var v = urlInp.value.trim();
+        photoErr.textContent = '';
+        if (!v) {
+          draft.photo = { type: 'placeholder', value: 'g1', w: 900, h: 900, bytes: 0 };
+          paintPreview();
+          return;
+        }
+        if (safeHttps(v)) {
+          draft.photo = { type: 'url', value: v, w: 900, h: 900, bytes: 0 };
+          urlInp.classList.remove('bad');
+          paintPreview();
+        } else {
+          urlInp.classList.add('bad');
+          photoErr.style.color = '#FF7A93';
+          photoErr.textContent = 'URL foto harus diawali https://';
+        }
+      });
+      photoPanel.appendChild(urlInp);
+      photoPanel.appendChild(el('p', { 'class': 'hint', text: 'Tempel link gambar langsung (biasanya berakhiran .jpg atau .png).' }));
+      return;
+    }
+    /* placeholder */
+    var sw = el('div', 'swatches');
+    for (var i = 0; i < GRADS.length; i++) {
+      (function (g, idx) {
+        var on = draft.photo.type === 'placeholder' && draft.photo.value === g;
+        var b = el('button', {
+          'class': 'swatch', type: 'button',
+          'aria-pressed': on ? 'true' : 'false',
+          'aria-label': 'Gradien ' + (idx + 1),
+          style: { background: GRADIENT_CSS[g] }
+        });
+        b.addEventListener('click', function () {
+          draft.photo = { type: 'placeholder', value: g, w: 900, h: 900, bytes: 0 };
+          paintPreview();
+          paintPanel();
+        });
+        sw.appendChild(b);
+      })(GRADS[i], i);
+    }
+    photoPanel.appendChild(sw);
+    photoPanel.appendChild(el('p', { 'class': 'hint', text: 'Cocok untuk produk yang fotonya belum siap. Pilih warna kesukaanmu.' }));
+  }
+
+  paintPreview();
+  paintTabs();
+  paintPanel();
+
+  body.appendChild(photoBox);
+  body.appendChild(photoTabs);
+  body.appendChild(photoPanel);
+  body.appendChild(photoErr);
+
+  /* --- helper field --- */
+  function mkField(label, node, required, id, hintText) {
+    var wrap = el('div', 'field');
+    var la = { 'class': 'lbl' };
+    if (id) la['for'] = id;
+    var kids = [document.createTextNode(label)];
+    if (required) kids.push(el('span', { 'class': 'req', text: ' *' }));
+    wrap.appendChild(el('label', la, kids));
+    wrap.appendChild(node);
+    var err = el('div', 'err');
+    wrap.appendChild(err);
+    if (hintText) wrap.appendChild(el('p', { 'class': 'hint', text: hintText }));
+    return { wrap: wrap, err: err };
+  }
+
+  function moneyInput(initial, setValue, id, placeholder) {
+    var inp = el('input', {
+      'class': 'inp', type: 'text', inputmode: 'numeric', autocomplete: 'off',
+      spellcheck: 'false', id: id, placeholder: placeholder, 'aria-label': placeholder
+    });
+    inp.value = (initial === null || initial === undefined || initial === '') ? '' : fmtNum(initial);
+    inp.addEventListener('input', function () {
+      var digits = inp.value.replace(/\D+/g, '');
+      if (digits !== inp.value) inp.value = digits;
+      setValue(digits === '' ? null : Number(digits));
+    });
+    inp.addEventListener('focus', function () {
+      var digits = inp.value.replace(/\D+/g, '');
+      if (digits) inp.value = digits;
+    });
+    inp.addEventListener('blur', function () {
+      var digits = inp.value.replace(/\D+/g, '');
+      if (digits === '') { inp.value = ''; setValue(null); return; }
+      var n = Number(digits);
+      inp.value = fmtNum(n);
+      setValue(n);
+    });
+    return inp;
+  }
+
+  var nameInp = el('input', {
+    'class': 'inp', type: 'text', id: 'f_name', maxlength: '80', autocomplete: 'off',
+    placeholder: 'Contoh: Kaos Oversize Katun Combed 24s'
+  });
+  nameInp.value = draft.name || '';
+  nameInp.addEventListener('input', function () { draft.name = nameInp.value; });
+
+  var priceInp = moneyInput(draft.price, function (v) { draft.price = v; }, 'f_price', 'Harga diskon (contoh 79000)');
+  var origInp = moneyInput(draft.priceOriginal, function (v) { draft.priceOriginal = v; }, 'f_porig', 'Harga asli sebelum diskon (opsional)');
+
+  var linkInp = el('input', {
+    'class': 'inp', type: 'url', id: 'f_link', inputmode: 'url', autocomplete: 'off',
+    placeholder: 'https://vt.tiktok.com/…', spellcheck: 'false'
+  });
+  linkInp.value = draft.link || '';
+  var linkWarn = el('div', { 'class': 'warn', role: 'status' });
+
+  function updateLinkWarn() {
+    var v = String(draft.link || '').trim();
+    if (!v || !safeHttps(v) || isTiktokHost(v)) { linkWarn.textContent = ''; return; }
+    linkWarn.textContent = '⚠ Link ini bukan domain TikTok. Pastikan link afiliasi sudah benar — produk tetap bisa disimpan.';
+  }
+  linkInp.addEventListener('input', function () { draft.link = linkInp.value; updateLinkWarn(); });
+  updateLinkWarn();
+
+  var badgeInp = el('input', {
+    'class': 'inp', type: 'text', id: 'f_badge', maxlength: '14', autocomplete: 'off',
+    placeholder: 'TERLARIS (opsional)'
+  });
+  badgeInp.value = draft.badge || '';
+  badgeInp.addEventListener('input', function () { draft.badge = badgeInp.value; });
+
+  var noteInp = el('input', {
+    'class': 'inp', type: 'text', id: 'f_note', maxlength: '60', autocomplete: 'off',
+    placeholder: 'Gratis ongkir (opsional)'
+  });
+  noteInp.value = draft.note || '';
+  noteInp.addEventListener('input', function () { draft.note = noteInp.value; });
+
+  var fName = mkField('Nama produk', nameInp, true, 'f_name');
+  var fPrice = mkField('Harga diskon', priceInp, true, 'f_price');
+  var fOrig = mkField('Harga asli', origInp, false, 'f_porig', 'Kosongkan kalau tidak ada harga coret.');
+  var fLink = mkField('Link afiliasi TikTok', linkInp, true, 'f_link', 'Wajib diawali https:// — tempel dari aplikasi TikTok.');
+  fLink.wrap.appendChild(linkWarn);
+  var fBadge = mkField('Badge', badgeInp, false, 'f_badge', 'Maks 14 karakter, contoh: TERLARIS, PROMO, COD.');
+  var fNote = mkField('Catatan', noteInp, false, 'f_note', 'Maks 60 karakter. Muncul kecil di kartu produk.');
+
+  function checkOne(key, errNode, inp) {
+    var e = validateDraft(draft);
+    errNode.textContent = e[key] || '';
+    if (inp) inp.classList.toggle('bad', !!e[key]);
+    return e;
+  }
+  nameInp.addEventListener('blur', function () { checkOne('name', fName.err, nameInp); });
+  priceInp.addEventListener('blur', function () { checkOne('price', fPrice.err, priceInp); });
+  origInp.addEventListener('blur', function () { checkOne('priceOriginal', fOrig.err, origInp); });
+  linkInp.addEventListener('blur', function () { checkOne('link', fLink.err, linkInp); });
+
+  var visSw = el('button', {
+    'class': 'sw', type: 'button', role: 'switch',
+    'aria-checked': draft.visible ? 'true' : 'false', 'aria-label': 'Tampilkan produk di halaman publik'
+  });
+  visSw.addEventListener('click', function () {
+    draft.visible = !draft.visible;
+    visSw.setAttribute('aria-checked', draft.visible ? 'true' : 'false');
+  });
+
+  body.appendChild(fName.wrap);
+  body.appendChild(fPrice.wrap);
+  body.appendChild(fOrig.wrap);
+  body.appendChild(fLink.wrap);
+  body.appendChild(fBadge.wrap);
+  body.appendChild(fNote.wrap);
+  body.appendChild(el('div', 'switch', [
+    el('div', {}, [
+      el('div', { 'class': 'st', text: 'Tampilkan di halaman publik' }),
+      el('div', { 'class': 'ss', text: 'Matikan untuk menyembunyikan tanpa menghapus.' })
+    ]),
+    visSw
+  ]));
+
+  /* --- footer --- */
+  var foot = el('div', 'sfoot');
+  var cancel = el('button', { 'class': 'btn ghost', type: 'button', text: 'Batal' });
+  cancel.addEventListener('click', L.close);
+  var saveBtn = el('button', { 'class': 'btn primary', type: 'button' }, [
+    icon('check'), el('span', { text: 'Simpan' })
+  ]);
+
+  function save() {
+    draft.name = nameInp.value;
+    draft.link = linkInp.value;
+    draft.badge = badgeInp.value;
+    draft.note = noteInp.value;
+
+    var e = validateDraft(draft);
+    fName.err.textContent = e.name || '';
+    fPrice.err.textContent = e.price || '';
+    fOrig.err.textContent = e.priceOriginal || '';
+    fLink.err.textContent = e.link || '';
+    nameInp.classList.toggle('bad', !!e.name);
+    priceInp.classList.toggle('bad', !!e.price);
+    origInp.classList.toggle('bad', !!e.priceOriginal);
+    linkInp.classList.toggle('bad', !!e.link);
+    if (e.photo) {
+      photoErr.style.color = '#FF7A93';
+      photoErr.textContent = e.photo;
+    }
+
+    var focusMap = [
+      ['name', nameInp], ['price', priceInp], ['priceOriginal', origInp], ['link', linkInp]
+    ];
+    for (var i = 0; i < focusMap.length; i++) {
+      if (e[focusMap[i][0]]) {
+        try { focusMap[i][1].focus(); } catch (er) {}
+        return;
+      }
+    }
+    if (e.photo) return;
+
+    var payload = {
+      id: draft.id,
+      name: clip(draft.name, 80),
+      photo: clone(draft.photo),
+      price: draft.price === null ? 0 : draft.price,
+      priceOriginal: (draft.priceOriginal === null || draft.priceOriginal === undefined) ? null : draft.priceOriginal,
+      link: safeHttps(draft.link),
+      badge: clip(draft.badge, 14),
+      note: clip(draft.note, 60),
+      visible: !!draft.visible,
+      order: draft.order || 9999,
+      createdAt: draft.createdAt || nowISO(),
+      updatedAt: nowISO()
+    };
+
+    var ok = commit(function (next) {
+      var found = findProduct(next, payload.id);
+      if (found) {
+        for (var k in payload) {
+          if (hasOwn(payload, k)) found[k] = payload[k];
+        }
+      } else {
+        next.products.push(payload);
+      }
+      reorder(next);
+    });
+
+    if (ok) {
+      L.close();
+      toast(isNew ? 'Produk ditambahkan.' : 'Produk diperbarui.', null, null, 2600);
+    }
+  }
+
+  saveBtn.addEventListener('click', save);
+  foot.appendChild(cancel);
+  foot.appendChild(saveBtn);
+
+  sheet.appendChild(head);
+  sheet.appendChild(body);
+  sheet.appendChild(foot);
+  L.ov.appendChild(sheet);
+  /* sengaja tidak ada handler backdrop: klik di luar tidak menutup form,
+     supaya isian tidak hilang. Tutup hanya lewat Batal / tombol X / Esc. */
+}
+
+/* TAB PENGATURAN */
+function settingsTab() {
+  var frag = document.createDocumentFragment();
+  var sd = clone(state.settings);
+
+  /* --- identitas toko --- */
+  frag.appendChild(el('div', { 'class': 'sect', text: 'Identitas Toko' }));
+
+  var brandInp = el('input', {
+    'class': 'inp', type: 'text', id: 's_brand', maxlength: '40', autocomplete: 'off',
+    placeholder: 'Nama toko / nama kamu'
+  });
+  brandInp.value = sd.brandName || '';
+  var brandErr = el('div', 'err');
+  var brandField = el('div', 'field', [
+    el('label', { 'class': 'lbl', 'for': 's_brand', text: 'Nama toko' }),
+    brandInp, brandErr
+  ]);
+  frag.appendChild(brandField);
+
+  var tagInp = el('input', {
+    'class': 'inp', type: 'text', id: 's_tag', maxlength: '80', autocomplete: 'off',
+    placeholder: 'Rekomendasi barang viral, harga ramah dompet'
+  });
+  tagInp.value = sd.tagline || '';
+  frag.appendChild(el('div', 'field', [
+    el('label', { 'class': 'lbl', 'for': 's_tag', text: 'Tagline' }),
+    tagInp,
+    el('p', { 'class': 'hint', text: 'Maks 80 karakter. Boleh dikosongkan.' })
+  ]));
+
+  /* --- avatar --- */
+  frag.appendChild(el('div', { 'class': 'sect', text: 'Avatar' }));
+  var avWrap = el('div', { 'class': 'avawrap', style: { width: '66px', height: '66px' } });
+  var avMsg = el('div', 'err');
+
+  function paintAvatar() {
+    avWrap.textContent = '';
+    var a = sd.avatar || { type: 'placeholder', value: 'g3' };
+    var box = el('div', 'ava');
+    var src = a.type === 'placeholder' ? '' : safeImgSrc(a.value, true);
+    if (src) {
+      var img = el('img', { src: src, alt: '', width: 66, height: 66, decoding: 'async' });
+      img.addEventListener('error', function () {
+        avMsg.textContent = 'Gambar avatar gagal dimuat.';
+      });
+      box.appendChild(img);
+    } else {
+      box.classList.add('ph', pickGrad(a.value, sd.brandName));
+      box.appendChild(document.createTextNode(initials(sd.brandName)));
+    }
+    avWrap.appendChild(box);
+  }
+
+  var avFile = el('input', { type: 'file', accept: 'image/*', 'aria-label': 'Upload avatar' });
+  avFile.addEventListener('change', function () {
+    var f = avFile.files && avFile.files[0];
+    if (!f) return;
+    if (!/^image\//i.test(f.type || '')) { avMsg.textContent = 'File harus berupa gambar.'; avFile.value = ''; return; }
+    avMsg.style.color = '';
+    avMsg.textContent = 'Memproses…';
+    compressImage(f, 256).then(function (res) {
+      sd.avatar = { type: 'data', value: res.value };
+      avMsg.textContent = '';
+      paintAvatar();
+    }, function (err) {
+      avMsg.style.color = '#FF7A93';
+      avMsg.textContent = (err && err.message) ? err.message : 'Gagal memproses gambar.';
+      avFile.value = '';
+    });
+  });
+  var avUpload = el('label', 'btn sm fileBtn', [icon('upload'), el('span', { text: 'Upload' })]);
+  avUpload.appendChild(avFile);
+
+  var avUrl = el('input', {
+    'class': 'inp', type: 'url', inputmode: 'url', placeholder: 'https://…', 'aria-label': 'URL avatar'
+  });
+  avUrl.value = sd.avatar.type === 'url' ? sd.avatar.value : '';
+  avUrl.addEventListener('input', function () {
+    var v = avUrl.value.trim();
+    avMsg.style.color = '#FF7A93';
+    if (!v) { avMsg.textContent = ''; return; }
+    if (safeHttps(v)) {
+      sd.avatar = { type: 'url', value: v };
+      avMsg.textContent = '';
+      paintAvatar();
+    } else {
+      avMsg.textContent = 'URL avatar harus diawali https://';
+    }
+  });
+
+  var avReset = el('button', { 'class': 'btn sm ghost', type: 'button', text: 'Pakai inisial' });
+  avReset.addEventListener('click', function () {
+    sd.avatar = { type: 'placeholder', value: 'g3' };
+    avUrl.value = '';
+    avMsg.textContent = '';
+    paintAvatar();
+  });
+
+  var avRow = el('div', { style: { display: 'flex', gap: '9px', alignItems: 'center', marginBottom: '9px' } }, [
+    avWrap,
+    el('div', { style: { display: 'flex', gap: '7px', flexWrap: 'wrap' } }, [avUpload, avReset])
+  ]);
+  frag.appendChild(avRow);
+  frag.appendChild(avUrl);
+  frag.appendChild(avMsg);
+
+  var avSw = el('div', 'swatches');
+  for (var i = 0; i < GRADS.length; i++) {
+    (function (g, idx) {
+      var b = el('button', {
+        'class': 'swatch', type: 'button',
+        'aria-pressed': (sd.avatar.type === 'placeholder' && sd.avatar.value === g) ? 'true' : 'false',
+        'aria-label': 'Warna avatar ' + (idx + 1),
+        style: { background: GRADIENT_CSS[g] }
+      });
+      b.addEventListener('click', function () {
+        sd.avatar = { type: 'placeholder', value: g };
+        avUrl.value = '';
+        paintAvatar();
+        var kids = avSw.children;
+        for (var k = 0; k < kids.length; k++) kids[k].setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-pressed', 'true');
+      });
+      avSw.appendChild(b);
+    })(GRADS[i], i);
+  }
+  frag.appendChild(avSw);
+  frag.appendChild(el('p', { 'class': 'hint', text: 'Avatar ikut tersimpan saat kamu tekan “Simpan Pengaturan”.' }));
+  paintAvatar();
+
+  /* --- tampilan --- */
+  frag.appendChild(el('div', { 'class': 'sect', text: 'Tampilan' }));
+
+  var colorInp = el('input', { type: 'color', 'aria-label': 'Warna aksen' });
+  colorInp.value = normHex(sd.accentColor) || '#FE2C55';
+  var hexInp = el('input', {
+    'class': 'inp', type: 'text', maxlength: '7', placeholder: '#FE2C55', 'aria-label': 'Kode warna hex'
+  });
+  hexInp.value = colorInp.value;
+  colorInp.addEventListener('input', function () {
+    hexInp.value = String(colorInp.value).toUpperCase();
+    sd.accentColor = String(colorInp.value).toUpperCase();
+  });
+  hexInp.addEventListener('input', function () {
+    var h = normHex(hexInp.value);
+    if (h) { sd.accentColor = h; colorInp.value = h; }
+  });
+  frag.appendChild(el('div', 'field', [
+    el('label', { 'class': 'lbl', text: 'Warna aksen' }),
+    el('div', 'accwrap', [colorInp, hexInp]),
+    el('p', { 'class': 'hint', text: 'Dipakai untuk harga, badge diskon, dan gradien.' })
+  ]));
+
+  var themeSel = el('select', { 'class': 'inp', id: 's_theme' });
+  var themes = [['auto', 'Ikuti pengaturan HP'], ['dark', 'Gelap'], ['light', 'Terang']];
+  for (var t = 0; t < themes.length; t++) {
+    themeSel.appendChild(el('option', { value: themes[t][0], text: themes[t][1] }));
+  }
+  themeSel.value = sd.theme || 'auto';
+  themeSel.addEventListener('change', function () { sd.theme = themeSel.value; });
+  frag.appendChild(el('div', 'field', [
+    el('label', { 'class': 'lbl', 'for': 's_theme', text: 'Tema' }),
+    themeSel
+  ]));
+
+  var priceSw = el('button', {
+    'class': 'sw', type: 'button', role: 'switch',
+    'aria-checked': sd.showPrices !== false ? 'true' : 'false', 'aria-label': 'Tampilkan harga'
+  });
+  priceSw.addEventListener('click', function () {
+    sd.showPrices = !(sd.showPrices !== false);
+    priceSw.setAttribute('aria-checked', sd.showPrices ? 'true' : 'false');
+  });
+  frag.appendChild(el('div', 'switch', [
+    el('div', {}, [
+      el('div', { 'class': 'st', text: 'Tampilkan harga di kartu' }),
+      el('div', { 'class': 'ss', text: 'Kalau dimatikan, hanya foto & nama yang tampil.' })
+    ]),
+    priceSw
+  ]));
+
+  var footInp = el('input', {
+    'class': 'inp', type: 'text', id: 's_foot', maxlength: '60', autocomplete: 'off',
+    placeholder: 'Affiliate TikTok · harga bisa berubah'
+  });
+  footInp.value = sd.footerText || '';
+  frag.appendChild(el('div', { 'class': 'field', style: { marginTop: '13px' } }, [
+    el('label', { 'class': 'lbl', 'for': 's_foot', text: 'Teks footer' }),
+    footInp,
+    el('p', { 'class': 'hint', text: 'Maks 60 karakter.' })
+  ]));
+
+  var saveBtn = el('button', { 'class': 'btn primary block', type: 'button' }, [
+    icon('check'), el('span', { text: 'Simpan Pengaturan' })
+  ]);
+  saveBtn.addEventListener('click', function () {
+    var name = clip(brandInp.value, 40);
+    if (!name) {
+      brandErr.textContent = 'Nama toko wajib diisi (maks 40 karakter).';
+      brandInp.classList.add('bad');
+      try { brandInp.focus(); } catch (e) {}
+      return;
+    }
+    brandErr.textContent = '';
+    brandInp.classList.remove('bad');
+    var ok = commit(function (next) {
+      next.settings.brandName = name;
+      next.settings.tagline = clip(tagInp.value, 80);
+      next.settings.avatar = clone(sd.avatar);
+      next.settings.accentColor = normHex(hexInp.value) || sd.accentColor || '#FE2C55';
+      next.settings.footerText = clip(footInp.value, 60);
+      next.settings.theme = sd.theme;
+      next.settings.showPrices = sd.showPrices !== false;
+    });
+    if (ok) toast('Pengaturan disimpan.', null, null, 2600);
+  });
+  frag.appendChild(saveBtn);
+
+  /* --- ganti PIN --- */
+  frag.appendChild(el('div', { 'class': 'sect', text: 'Keamanan' }));
+  var pinOld = el('input', {
+    'class': 'inp', type: 'password', inputmode: 'numeric', maxlength: '6',
+    autocomplete: 'off', placeholder: 'PIN lama', 'aria-label': 'PIN lama'
+  });
+  var pinNew = el('input', {
+    'class': 'inp', type: 'password', inputmode: 'numeric', maxlength: '6',
+    autocomplete: 'new-password', placeholder: 'PIN baru (4-6 angka)', 'aria-label': 'PIN baru',
+    style: { marginTop: '8px' }
+  });
+  var pinConf = el('input', {
+    'class': 'inp', type: 'password', inputmode: 'numeric', maxlength: '6',
+    autocomplete: 'new-password', placeholder: 'Ulangi PIN baru', 'aria-label': 'Ulangi PIN baru',
+    style: { marginTop: '8px' }
+  });
+  var pinMsg = el('div', 'err');
+  var pinBtn = el('button', { 'class': 'btn block', type: 'button', style: { marginTop: '9px' } }, [
+    icon('lock'), el('span', { text: 'Ubah PIN' })
+  ]);
+
+  function digitsOnly(node) {
+    var v = node.value.replace(/\D+/g, '').slice(0, 6);
+    if (v !== node.value) node.value = v;
+  }
+  pinOld.addEventListener('input', function () { digitsOnly(pinOld); });
+  pinNew.addEventListener('input', function () { digitsOnly(pinNew); });
+  pinConf.addEventListener('input', function () { digitsOnly(pinConf); });
+
+  pinBtn.addEventListener('click', function () {
+    pinMsg.style.color = '#FF8FA3';
+    if (!pinMatches(pinOld.value)) { pinMsg.textContent = 'PIN lama salah.'; return; }
+    if (!/^\d{4,6}$/.test(pinNew.value)) { pinMsg.textContent = 'PIN baru harus 4-6 angka.'; return; }
+    if (pinNew.value !== pinConf.value) { pinMsg.textContent = 'Konfirmasi PIN tidak sama.'; return; }
+    pinMsg.textContent = '';
+    var ok = commit(function (next) {
+      next.settings.pin = makePin(pinNew.value);
+    });
+    if (ok) toast('PIN berhasil diubah.', null, null, 3000);
+  });
+
+  frag.appendChild(el('div', 'field', [
+    el('label', { 'class': 'lbl', text: 'Ubah PIN admin' }),
+    pinOld, pinNew, pinConf, pinMsg, pinBtn,
+    el('p', { 'class': 'hint', text: 'PIN disimpan sebagai hash (tidak disimpan sebagai teks biasa).' })
+  ]));
+
+  return frag;
+}
+
+/* TAB DATA — backup, impor, ekspor HTML, reset */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function dateStamp() {
+  var d = new Date();
+  return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+}
+
+function downloadBlob(content, filename, mime) {
+  try {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = el('a', { href: url, download: filename, style: { display: 'none' } });
+    document.body.appendChild(a);
+    try {
+      a.click();
+    } finally {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+    }
+    return true;
+  } catch (e) {
+    toast('Browser gagal mengunduh. Coba pakai Chrome / Safari terbaru.', null, null, 5000);
+    return false;
+  }
+}
+
+/* JSON aman ditanam di dalam <script> (escape '<' agar tidak bisa menutup tag) */
+function jsonForScript(obj) {
+  return JSON.stringify(obj)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+function exportBackup() {
+  var name = 'showcase-backup-' + dateStamp() + '.json';
+  if (downloadBlob(JSON.stringify(state, null, 2), name, 'application/json;charset=utf-8')) {
+    toast('Backup diunduh: ' + name, null, null, 4500);
+  }
+}
+
+/**
+ * Data yang aman ditanam di file publik.
+ * PENTING: PIN tidak boleh masuk file publik — hash {salt,hash} bisa
+ * di-brute-force offline. Jadi settings disalin tanpa `pin`.
+ * Produk dibatasi yang `visible` saja, sama dengan yang dirender publik.
+ */
+function publicSnapshot() {
+  var src = clone(state);
+  var out = {
+    schemaVersion: 1,
+    updatedAt: src.updatedAt,
+    settings: src.settings && typeof src.settings === 'object' ? src.settings : {},
+    products: []
+  };
+  delete out.settings.pin;   /* PIN tidak boleh masuk file publik */
+  var list = sortedProducts();
+  for (var i = 0; i < list.length; i++) {
+    if (!list[i].visible) continue;
+    out.products.push(clone(list[i]));
+  }
+  return out;
+}
+
+function exportPublicHtml() {
+  try {
+    var root = document.documentElement.cloneNode(true);
+
+    var seed = root.querySelector('#mslb-seed');
+    if (seed) seed.textContent = jsonForScript(publicSnapshot());   /* tanpa pin */
+
+    /* hapus layer/toast yang sedang hidup dari CLONE (bukan dari halaman asli) */
+    var overlays = root.querySelectorAll('.ov');
+    for (var o = 0; o < overlays.length; o++) {
+      if (overlays[o].parentNode) overlays[o].parentNode.removeChild(overlays[o]);
+    }
+    var toastHost = root.querySelector('#toastHost');
+    if (toastHost) {
+      /* isi toast dibuang; elemennya tetap ada supaya toast runtime file hasil ekspor tetap jalan */
+      toastHost.textContent = '';
+    }
+
+    /* hapus jejak sesi: isi host dinamis + atribut runtime */
+    var clearIds = ['pubHeader', 'searchWrap', 'pubMain', 'pubFooter', 'adminHost'];
+    for (var i = 0; i < clearIds.length; i++) {
+      var n = root.querySelector('#' + clearIds[i]);
+      if (n) n.textContent = '';
+    }
+    root.removeAttribute('data-theme');
+    root.removeAttribute('style');
+    var b = root.querySelector('body');
+    if (b) { b.removeAttribute('class'); b.removeAttribute('style'); }
+    var ttl = root.querySelector('title');
+    if (ttl) ttl.textContent = (state.settings.brandName || 'Showcase') + ' — Showcase Affiliate';
+
+    var html = '<!DOCTYPE html>\n' + root.outerHTML;
+    if (downloadBlob(html, 'index.html', 'text/html;charset=utf-8')) {
+      toast('index.html diunduh. Upload ke Netlify Drop (lihat README-publish.md).', null, null, 6500);
+    }
+  } catch (e) {
+    toast('Gagal membuat HTML publik. Coba lagi.', null, null, 4500);
+  }
+}
+
+function handleImport(file) {
+  var reader = new FileReader();
+  reader.onerror = function () { toast('File gagal dibaca.', null, null, 4000); };
+  reader.onload = function () {
+    var parsed = null;
+    try { parsed = JSON.parse(String(reader.result)); } catch (e) { parsed = null; }
+    if (!parsed || typeof parsed !== 'object') {
+      toast('File JSON tidak valid.', null, null, 4000);
+      return;
+    }
+    showImportDialog(parsed);
+  };
+  reader.readAsText(file);
+}
+
+function showImportDialog(data) {
+  var rawList = Object.prototype.toString.call(data.products) === '[object Array]' ? data.products : [];
+  var accepted = [], rejected = [];
+  for (var i = 0; i < rawList.length; i++) {
+    var r = parseProduct(rawList[i], i);
+    if (r.ok) accepted.push(r.product);
+    else rejected.push({
+      name: rawList[i] && rawList[i].name ? clip(rawList[i].name, 40) : '(tanpa nama)',
+      why: r.problems.join('; ') || 'data tidak lengkap'
+    });
+  }
+  var hasSettings = !!(data.settings && typeof data.settings === 'object');
+
+  var L = layer('center');
+  var sheet = el('div', { 'class': 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Impor data' });
+  var head = el('div', 'shead', [el('h3', { text: 'Impor data' })]);
+  var x = el('button', { 'class': 'iconBtn sm', type: 'button', 'aria-label': 'Tutup' }, icon('close'));
+  x.addEventListener('click', L.close);
+  head.appendChild(x);
+
+  var body = el('div', 'sbody');
+  body.appendChild(el('p', {
+    'class': 'kv',
+    text: accepted.length + ' produk siap diimpor' + (hasSettings ? ' + pengaturan toko' : '') + '.'
+  }));
+  if (rejected.length) {
+    body.appendChild(el('p', {
+      'class': 'warn',
+      text: '⚠ ' + rejected.length + ' produk ditolak karena datanya tidak lengkap:'
+    }));
+    var ul = el('ul', 'checklist');
+    var shown = Math.min(rejected.length, 6);
+    for (var j = 0; j < shown; j++) {
+      ul.appendChild(el('li', {}, [
+        el('span', { text: rejected[j].name }),
+        el('b', { text: rejected[j].why })
+      ]));
+    }
+    body.appendChild(ul);
+    if (rejected.length > shown) {
+      body.appendChild(el('p', { 'class': 'hint', text: 'dan ' + (rejected.length - shown) + ' lainnya.' }));
+    }
+  }
+
+  var radioGabung = el('input', { type: 'radio', name: 'impMode', value: 'gabung' });
+  radioGabung.checked = true;
+  var radioGanti = el('input', { type: 'radio', name: 'impMode', value: 'ganti' });
+  body.appendChild(el('div', { 'class': 'sect', text: 'Cara impor' }));
+  body.appendChild(el('div', 'radioRow', [
+    el('label', 'radioCard', [radioGabung, el('span', { text: 'Gabung' })]),
+    el('label', 'radioCard', [radioGanti, el('span', { text: 'Ganti' })])
+  ]));
+  body.appendChild(el('p', {
+    'class': 'hint',
+    text: 'Gabung: produk ditambahkan, produk dengan ID sama diperbarui. Ganti: seluruh produk & pengaturan diganti isi file. PIN admin tidak pernah diubah oleh impor.'
+  }));
+
+  var foot = el('div', 'sfoot');
+  var cancel = el('button', { 'class': 'btn ghost', type: 'button', text: 'Batal' });
+  cancel.addEventListener('click', L.close);
+  var go = el('button', { 'class': 'btn primary', type: 'button', text: 'Impor' });
+  go.addEventListener('click', function () {
+    if (!accepted.length && !hasSettings) {
+      toast('Tidak ada data yang bisa diimpor.', null, null, 3500);
+      return;
+    }
+    var mode = radioGanti.checked ? 'ganti' : 'gabung';
+    var ok = commit(function (next) {
+      if (mode === 'ganti') {
+        next.products = clone(accepted);
+        if (hasSettings) {
+          var ns = normalize({ settings: data.settings, products: [], updatedAt: nowISO() }).settings;
+          ns.pin = next.settings.pin;
+          next.settings = ns;
+        }
+      } else {
+        /* Gabung: produk baru selalu masuk di bawah, urutan lokal dipertahankan */
+        var baseCount = next.products.length;
+        var added = 0;
+        for (var m = 0; m < accepted.length; m++) {
+          var item = clone(accepted[m]);
+          var found = findProduct(next, item.id);
+          if (found) {
+            for (var k in item) {
+              if (hasOwn(item, k) && k !== 'order') found[k] = item[k];
+            }
+          } else {
+            item.order = (baseCount + added + 1) * 10;
+            added++;
+            next.products.push(item);
+          }
+        }
+      }
+      reorder(next);
+    });
+    if (ok) {
+      L.close();
+      toast('Impor selesai: ' + accepted.length + ' produk.', null, null, 4000);
+    }
+  });
+  foot.appendChild(cancel);
+  foot.appendChild(go);
+
+  sheet.appendChild(head);
+  sheet.appendChild(body);
+  sheet.appendChild(foot);
+  L.ov.appendChild(sheet);
+}
+
+function doReset() {
+  var keepPin = state.settings.pin;
+  var fresh = demoState();
+  fresh.settings.pin = keepPin;
+  fresh.updatedAt = nowISO();
+  if (saveRaw(fresh)) {
+    state = fresh;
+    closeAllLayers();
+    renderAll();
+    if (adminOpen) renderAdmin();
+    toast('Data direset ke contoh awal.', null, null, 4000);
+  } else {
+    showQuota(fresh);
+  }
+}
+
+function dataTab() {
+  var frag = document.createDocumentFragment();
+
+  frag.appendChild(el('div', 'band', [
+    el('b', { text: state.products.length + ' produk' }),
+    ' · ukuran data ≈ ', el('b', { text: fmtBytes(stateBytes()) }),
+    ' · kunci ', el('span', { text: KEY })
+  ]));
+
+  frag.appendChild(el('div', { 'class': 'sect', text: 'Backup & pindah HP' }));
+  var expBtn = el('button', { 'class': 'btn block', type: 'button' }, [
+    icon('down2'), el('span', { text: 'Ekspor JSON (backup)' })
+  ]);
+  expBtn.addEventListener('click', exportBackup);
+  frag.appendChild(expBtn);
+  frag.appendChild(el('p', {
+    'class': 'hint',
+    text: 'File showcase-backup-YYYYMMDD.json berisi semua produk + foto. Simpan di Google Drive atau kirim ke diri sendiri.'
+  }));
+
+  var impFile = el('input', { type: 'file', accept: '.json,application/json', 'aria-label': 'Pilih file JSON' });
+  impFile.addEventListener('change', function () {
+    var f = impFile.files && impFile.files[0];
+    if (f) handleImport(f);
+    impFile.value = '';
+  });
+  var impLabel = el('label', { 'class': 'btn block fileBtn', style: { marginTop: '10px' } }, [
+    icon('upload'), el('span', { text: 'Impor JSON' })
+  ]);
+  impLabel.appendChild(impFile);
+  frag.appendChild(impLabel);
+  frag.appendChild(el('p', { 'class': 'hint', text: 'Kamu akan diminta memilih Ganti atau Gabung sebelum data dimasukkan.' }));
+
+  frag.appendChild(el('div', { 'class': 'sect', text: 'Publish ke internet (gratis)' }));
+  var htmlBtn = el('button', { 'class': 'btn primary block', type: 'button' }, [
+    icon('down2'), el('span', { text: 'Ekspor HTML Publik' })
+  ]);
+  htmlBtn.addEventListener('click', exportPublicHtml);
+  frag.appendChild(htmlBtn);
+  frag.appendChild(el('p', {
+    'class': 'hint',
+    text: 'Menghasilkan satu file index.html berisi semua produk & foto, siap upload ke Netlify Drop. Langkah lengkap ada di README-publish.md.'
+  }));
+
+  frag.appendChild(el('div', { 'class': 'sect', text: 'Zona bahaya' }));
+  var resetInp = el('input', {
+    'class': 'inp', type: 'text', placeholder: 'Ketik HAPUS di sini', autocomplete: 'off',
+    'aria-label': 'Ketik HAPUS untuk reset'
+  });
+  var resetBtn = el('button', { 'class': 'btn danger block', type: 'button', style: { marginTop: '9px' } }, [
+    icon('trash'), el('span', { text: 'Reset semua data' })
+  ]);
+  resetBtn.addEventListener('click', function () {
+    if (String(resetInp.value).trim().toUpperCase() !== 'HAPUS') {
+      toast('Ketik HAPUS (huruf besar) untuk lanjut.', null, null, 3500);
+      try { resetInp.focus(); } catch (e) {}
+      return;
+    }
+    confirmDialog({
+      title: 'Reset semua data?',
+      message: 'Produk dan pengaturan kembali ke contoh awal. Tidak bisa dibatalkan — sebaiknya ekspor backup dulu.',
+      confirmLabel: 'Reset',
+      danger: true,
+      onConfirm: doReset
+    });
+  });
+  frag.appendChild(el('div', 'field', [
+    resetInp, resetBtn,
+    el('p', { 'class': 'hint', text: 'PIN admin tidak ikut direset.' })
+  ]));
+
+  frag.appendChild(el('p', {
+    'class': 'kv', style: { marginTop: '20px' },
+    text: 'Semua data tersimpan di HP ini (localStorage). Aplikasi ini tidak mengirim data ke mana pun.'
+  }));
+  return frag;
+}
+
+/* PENYIMPANAN PENUH */
+function showQuota(attempted) {
+  var src = attempted || state;
+  var photos = [];
+  for (var i = 0; i < src.products.length; i++) {
+    var p = src.products[i];
+    if (p.photo && p.photo.type !== 'placeholder') {
+      photos.push({
+        name: p.name,
+        bytes: toInt(p.photo.bytes) || (p.photo.value ? p.photo.value.length : 0)
+      });
+    }
+  }
+  photos.sort(function (a, b) { return b.bytes - a.bytes; });
+  photos = photos.slice(0, 5);
+
+  var L = layer('center');
+  var dlg = el('div', { 'class': 'dlg', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Penyimpanan penuh' });
+  dlg.appendChild(el('h3', {}, [icon('alert'), el('span', { text: 'Penyimpanan penuh' })]));
+  dlg.appendChild(el('p', {
+    text: 'Perubahan terakhir gagal disimpan karena memori browser penuh. Data lama tetap utuh — tidak ada yang setengah tersimpan.'
+  }));
+  if (photos.length) {
+    dlg.appendChild(el('p', {
+      'class': 'kv', style: { marginTop: '12px' },
+      text: 'Foto terbesar (hapus salah satu untuk mengosongkan ruang):'
+    }));
+    var ul = el('ul', 'checklist');
+    for (var j = 0; j < photos.length; j++) {
+      ul.appendChild(el('li', {}, [
+        el('span', { text: photos[j].name }),
+        el('b', { text: fmtBytes(photos[j].bytes) })
+      ]));
+    }
+    dlg.appendChild(ul);
+  } else {
+    dlg.appendChild(el('p', { 'class': 'kv', text: 'Tidak ada foto tersimpan. Coba kurangi jumlah produk atau hapus data lain di browser.' }));
+  }
+  var acts = el('div', 'acts');
+  var closeBtn = el('button', { 'class': 'btn ghost', type: 'button', text: 'Tutup' });
+  closeBtn.addEventListener('click', L.close);
+  var expBtn = el('button', { 'class': 'btn primary', type: 'button', text: 'Ekspor backup' });
+  expBtn.addEventListener('click', exportBackup);
+  acts.appendChild(closeBtn);
+  acts.appendChild(expBtn);
+  dlg.appendChild(acts);
+  L.ov.appendChild(dlg);
+}
+
+/* BOOT */
+function bindGlobal() {
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      if (closeTopLayer()) { e.preventDefault(); return; }
+      if (adminOpen) { closeAdmin(); e.preventDefault(); }
+    }
+  });
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: light)');
+    var onChange = function () {
+      if (state && state.settings.theme === 'auto') applyTheme();
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  } catch (e) {}
+}
+
+/* Sidik isi (tanpa id acak & tanpa pin) untuk tahu apakah seed berbeda dari data lokal */
+function snapshotFingerprint(data) {
+  var n = normalize(data);
+  var settings = clone(n.settings);
+  delete settings.pin;   /* PIN tidak ikut dibandingkan */
+  var prods = [];
+  for (var i = 0; i < n.products.length; i++) {
+    var p = n.products[i];
+    prods.push({
+      name: p.name, price: p.price, priceOriginal: p.priceOriginal, link: p.link,
+      visible: p.visible, badge: p.badge, note: p.note, order: p.order
+    });
+  }
+  return JSON.stringify({ settings: settings, products: prods });
+}
+
+function boot() {
+  var seed = readSeed();
+  var stored = readStored();
+  var rejected = [];
+
+  /* ATURAN: localStorage yang valid SELALU menang — seed hanya dipakai bila
+     localStorage kosong. updatedAt TIDAK dipakai untuk memilih sumber, supaya
+     admin yang membuka file hasil ekspor tidak kehilangan data lokal. */
+  if (stored) state = normalize(stored, rejected);
+  else if (seed) state = normalize(seed, rejected);
+  else state = demoState();
+
+  bindGlobal();
+  renderAll();
+
+  /* file ekspor (seed) berbeda dengan data lokal -> beri tahu sekali, non-blocking */
+  if (stored && seed) {
+    var differs = false;
+    try { differs = snapshotFingerprint(stored) !== snapshotFingerprint(seed); } catch (e) { differs = false; }
+    if (differs) toast('Data lokal dipakai (file ini berisi snapshot publik).', null, null, 6500);
+  }
+  /* produk yang tidak lolos parser: jangan hilang diam-diam */
+  if (rejected.length) {
+    toast(rejected.length + ' produk tidak bisa dibaca.', null, null, 6500);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+})();
+</script>
+</body>
+</html>
